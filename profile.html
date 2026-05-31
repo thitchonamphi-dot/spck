@@ -378,7 +378,7 @@
       </div>
     </header>
 
-    <main class="profile-page">
+    <main class="profile-page" style="display: none;">
       <div class="profile-container">
         <!-- Header Section -->
         <div class="profile-header">
@@ -388,12 +388,12 @@
           <div class="profile-info-bar">
             <div class="profile-avatar-wrap">
               <div class="profile-avatar-big">
-                <img src="TranHuyVu.jpg" alt="Avatar" />
+                <img id="profileAvatar" src="TranHuyVu.jpg" alt="Avatar" />
               </div>
               <div class="avatar-edit"><i class="fas fa-camera"></i></div>
             </div>
             <div class="profile-name-section">
-              <h1>Trần Huy Vũ</h1>
+              <h1 id="profileNameTitle">Trần Huy Vũ</h1>
               <div class="profile-badge">
                 <i class="fas fa-award"></i> Luật sư top 1 Việt Nam
               </div>
@@ -519,12 +519,13 @@
                 <form class="form-grid">
                   <div class="form-group">
                     <label class="form-label">Họ và tên</label>
-                    <input type="text" class="form-input" value="Trần Huy Vũ" />
+                    <input type="text" id="profileNameInput" class="form-input" value="Trần Huy Vũ" />
                   </div>
                   <div class="form-group">
                     <label class="form-label">Email</label>
                     <input
                       type="email"
+                      id="profileEmail"
                       class="form-input"
                       value="vut510624@gmail.com"
                       disabled
@@ -610,6 +611,38 @@
 
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
+
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          // Show the page content
+          const profilePage = document.querySelector(".profile-page");
+          if (profilePage) profilePage.style.display = "block";
+          
+          // Update data
+          const emailInput = document.getElementById("profileEmail");
+          if (emailInput) {
+            emailInput.value = user.email || "Không có email";
+          }
+
+          const nameTitle = document.getElementById("profileNameTitle");
+          const nameInput = document.getElementById("profileNameInput");
+          const avatarImg = document.getElementById("profileAvatar");
+
+          const displayName = user.displayName || (user.email ? user.email.split('@')[0] : "Người dùng");
+          
+          if (nameTitle) nameTitle.innerText = displayName;
+          if (nameInput) nameInput.value = displayName;
+          
+          if (avatarImg && user.photoURL) {
+            avatarImg.src = user.photoURL;
+          } else if (avatarImg) {
+            avatarImg.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(displayName) + "&background=c49a6c&color=fff";
+          }
+        } else {
+          // Not logged in, redirect
+          window.location.href = "login.html";
+        }
+      });
     </script>
 
     <script>
