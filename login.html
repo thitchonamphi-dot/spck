@@ -601,9 +601,14 @@
               user.displayName || user.email.split("@")[0],
             );
             localStorage.setItem("userEmail", user.email);
+
             setTimeout(() => {
-              // window.location.href = "index.html";
-              location.assign("index.html");
+              // Kiểm tra nếu email là vut510624@gmail.com
+              if (user.email === "vut510624@gmail.com") {
+                location.assign("laws.html");
+              } else {
+                location.assign("index.html");
+              }
             }, 1000);
           } catch (error) {
             showToast(
