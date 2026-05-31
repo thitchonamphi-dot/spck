@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hồ sơ cá nhân – SearchingVNlaw</title>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c49a6c'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* Profile specific styles */
+      .profile-page {
+        padding-top: 100px;
+        min-height: 100vh;
+        background: var(--off);
+      }
+
+      .profile-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 28px 60px;
+      }
+
+      .profile-header {
+        position: relative;
+        background: var(--navy-deep);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        margin-bottom: 30px;
+        box-shadow: var(--sh);
+      }
+
+      .profile-cover {
+        height: 180px;
+        background: linear-gradient(135deg, var(--navy-mid), var(--navy-deep));
+        position: relative;
+      }
+
+      .cover-mesh {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+      }
+
+      .profile-info-bar {
+        display: flex;
+        align-items: flex-end;
+        padding: 0 40px 30px;
+        margin-top: -60px;
+        position: relative;
+        z-index: 2;
+        gap: 25px;
+      }
+
+      .profile-avatar-wrap {
+        position: relative;
+      }
+
+      .profile-avatar-big {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--gold), var(--gold-2));
+        border: 4px solid var(--navy-deep);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--navy-deep);
+        box-shadow: var(--sh-md);
+        overflow: hidden;
+      }
+
+      .profile-avatar-big img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .avatar-edit {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        width: 36px;
+        height: 36px;
+        background: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--navy);
+        font-size: 0.9rem;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        transition: var(--tr);
+      }
+
+      .avatar-edit:hover {
+        background: var(--gold);
+        color: var(--white);
+        transform: scale(1.1);
+      }
+
+      .profile-name-section h1 {
+        color: var(--white);
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+      }
+
+      .profile-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(199, 162, 111, 0.15);
+        color: var(--gold);
+        padding: 4px 12px;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border: 1px solid var(--gold-border);
+      }
+
+      .profile-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 30px;
+      }
+
+      .profile-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .side-card {
+        background: var(--white);
+        border-radius: var(--r);
+        border: 1px solid var(--border);
+        padding: 20px;
+        box-shadow: var(--sh-xs);
+      }
+
+      .side-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: var(--r-sm);
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-2);
+        transition: var(--tr);
+        cursor: pointer;
+      }
+
+      .nav-item:hover {
+        background: var(--light-bg);
+        color: var(--navy);
+      }
+
+      .nav-item.active {
+        background: var(--navy);
+        color: var(--white);
+      }
+
+      .nav-item i {
+        width: 18px;
+        font-size: 1rem;
+      }
+
+      .profile-content {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .content-card {
+        background: var(--white);
+        border-radius: var(--r);
+        border: 1px solid var(--border);
+        padding: 30px;
+        box-shadow: var(--sh-sm);
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .stat-box {
+        padding: 20px;
+        border-radius: var(--r);
+        background: var(--off);
+        border: 1px solid var(--border);
+        text-align: center;
+        transition: var(--tr);
+      }
+
+      .stat-box:hover {
+        border-color: var(--gold);
+        transform: translateY(-5px);
+        background: var(--white);
+      }
+
+      .stat-val {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 5px;
+      }
+
+      .stat-lbl {
+        font-size: 0.8rem;
+        color: var(--text-3);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-group.full {
+        grid-column: span 2;
+      }
+
+      .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .form-input {
+        padding: 12px 16px;
+        border-radius: var(--r-sm);
+        border: 1px solid var(--border);
+        font-family: var(--font);
+        font-size: 0.95rem;
+        transition: var(--tr);
+      }
+
+      .form-input:focus {
+        border-color: var(--gold);
+        outline: none;
+        box-shadow: 0 0 0 4px var(--gold-dim);
+      }
+
+      .btn-save {
+        margin-top: 10px;
+        padding: 12px 24px;
+        background: var(--navy);
+        color: var(--white);
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: var(--tr);
+      }
+
+      .btn-save:hover {
+        background: var(--navy-deep);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(34, 50, 77, 0.2);
+      }
+
+      .activity-item {
+        display: flex;
+        gap: 15px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--off);
+        margin-bottom: 20px;
+      }
+
+      .activity-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .act-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--light-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--navy);
+        flex-shrink: 0;
+      }
+
+      .act-content p {
+        font-size: 0.9rem;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+
+      .act-time {
+        font-size: 0.75rem;
+        color: var(--text-3);
+      }
+
+      @media (max-width: 900px) {
+        .profile-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-info-bar {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          margin-top: -70px;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .form-group.full {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <i class="fas fa-arrow-left"></i> Quay lại Dashboard
+        </a>
+      </div>
+    </header>
+
+    <main class="profile-page">
+      <div class="profile-container">
+        <!-- Header Section -->
+        <div class="profile-header">
+          <div class="profile-cover">
+            <div class="cover-mesh"></div>
+          </div>
+          <div class="profile-info-bar">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar-big">
+                <img src="TranHuyVu.jpg" alt="Avatar" />
+              </div>
+              <div class="avatar-edit"><i class="fas fa-camera"></i></div>
+            </div>
+            <div class="profile-name-section">
+              <h1>Trần Huy Vũ</h1>
+              <div class="profile-badge">
+                <i class="fas fa-award"></i> Luật sư top 1 Việt Nam
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="profile-grid">
+          <!-- Sidebar -->
+          <div class="profile-sidebar">
+            <div class="side-card">
+              <div class="side-nav">
+                <div class="nav-item active" data-tab="overview">
+                  <i class="fas fa-chart-line"></i> Tổng quan
+                </div>
+                <div class="nav-item" data-tab="personal">
+                  <i class="fas fa-user-edit"></i> Thông tin cá nhân
+                </div>
+                <div class="nav-item" data-tab="security">
+                  <i class="fas fa-shield-halved"></i> Bảo mật & Mật khẩu
+                </div>
+                <div class="nav-item" data-tab="activity">
+                  <i class="fas fa-history"></i> Nhật ký hoạt động
+                </div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <h4
+                style="
+                  font-size: 0.85rem;
+                  color: var(--navy);
+                  margin-bottom: 15px;
+                "
+              >
+                Đăng ký của bạn
+              </h4>
+              <p
+                style="
+                  font-size: 0.8rem;
+                  color: var(--text-2);
+                  margin-bottom: 12px;
+                "
+              >
+                Gói Premium hết hạn sau 245 ngày.
+              </p>
+              <a
+                href="#"
+                style="color: var(--gold); font-size: 0.8rem; font-weight: 700"
+                >Gia hạn ngay <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="profile-content">
+            <!-- Overview Tab -->
+            <div class="tab-content" id="tab-overview">
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <span class="stat-val">124</span>
+                  <span class="stat-lbl">Lượt tra cứu</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val">15</span>
+                  <span class="stat-lbl">Văn bản đã lưu</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val">3</span>
+                  <span class="stat-lbl">Hỏi đáp pháp lý</span>
+                </div>
+              </div>
+
+              <div class="content-card" style="margin-top: 25px">
+                <h3 class="card-title">
+                  <i class="fas fa-bookmark gold"></i> Văn bản đã lưu gần đây
+                </h3>
+                <div class="activity-list">
+                  <div class="activity-item">
+                    <div class="act-icon">
+                      <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="act-content">
+                      <p>
+                        <strong>Luật Đất đai 2024</strong> - Điều 125: Bồi
+                        thường về đất
+                      </p>
+                      <span class="act-time">Lưu lúc 14:30, 09/05/2026</span>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="act-icon"><i class="fas fa-gavel"></i></div>
+                    <div class="act-content">
+                      <p>
+                        <strong>Bộ luật Hình sự 2015</strong> - Tội lừa đảo
+                        chiếm đoạt tài sản
+                      </p>
+                      <span class="act-time">Lưu lúc 10:15, 08/05/2026</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px">
+                  <a
+                    href="#"
+                    style="
+                      font-size: 0.85rem;
+                      color: var(--navy);
+                      font-weight: 600;
+                    "
+                    >Xem tất cả văn bản đã lưu</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Personal Info Tab -->
+            <div class="tab-content" id="tab-personal" style="display: none">
+              <div class="content-card">
+                <h3 class="card-title">
+                  <i class="fas fa-id-card gold"></i> Cập nhật thông tin
+                </h3>
+                <form class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label">Họ và tên</label>
+                    <input type="text" class="form-input" value="Trần Huy Vũ" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input
+                      type="email"
+                      class="form-input"
+                      value="vut510624@gmail.com"
+                      disabled
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Ngày sinh</label>
+                    <input type="text" class="form-input" value="18/11/2010" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Nghề nghiệp</label>
+                    <input
+                      type="text"
+                      class="form-input"
+                      value="Luật sư top 1 Việt Nam"
+                    />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Tiểu sử ngắn</label>
+                    <textarea
+                      class="form-input"
+                      rows="3"
+                      placeholder="Giới thiệu một chút về bạn..."
+                    ></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <button type="submit" class="btn-save">Lưu thay đổi</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Security Tab -->
+            <div class="tab-content" id="tab-security" style="display: none">
+              <div class="content-card">
+                <h3 class="card-title">
+                  <i class="fas fa-lock gold"></i> Đổi mật khẩu
+                </h3>
+                <form class="form-grid" style="max-width: 500px">
+                  <div class="form-group full">
+                    <label class="form-label">Mật khẩu hiện tại</label>
+                    <input type="password" class="form-input" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Mật khẩu mới</label>
+                    <input type="password" class="form-input" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Xác nhận mật khẩu mới</label>
+                    <input type="password" class="form-input" />
+                  </div>
+                  <div class="form-group full">
+                    <button type="submit" class="btn-save">
+                      Cập nhật mật khẩu
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- JS -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyC_c1_0Te3_HHxkfyOsRG_OvgYiGs0WYC0",
+        authDomain: "jsi04-81e4a.firebaseapp.com",
+        projectId: "jsi04-81e4a",
+        storageBucket: "jsi04-81e4a.firebasestorage.app",
+        messagingSenderId: "273545480606",
+        appId: "1:273545480606:web:6c1c437b058c7c5d22ae8f",
+        measurementId: "G-0R27T986LV",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+    </script>
+
+    <script>
+      // ── Tabs switching ──
+      const navItems = document.querySelectorAll(".nav-item");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const tabId = item.dataset.tab;
+          navItems.forEach((i) => i.classList.remove("active"));
+          item.classList.add("active");
+          tabContents.forEach((content) => {
+            content.style.display =
+              content.id === `tab-${tabId}` ? "block" : "none";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
