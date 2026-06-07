@@ -1,1269 +1,1062 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SearchingVNlaw – Tra Cứu Pháp Luật Việt Nam</title>
-    <link rel="stylesheet" href="index.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c49a6c'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E"
-    />
-  </head>
 
-  <body>
-    <!-- ========== NAVBAR ========== -->
-    <header class="navbar" id="navbar">
-      <div class="nav-container">
-        <a href="index.html" class="nav-logo">
-          <div class="nav-logo-icon"><i class="fas fa-scale-balanced"></i></div>
-          <div class="nav-logo-text">
-            <span class="nav-logo-name">SearchingVNlaw</span>
-            <span class="nav-logo-sub">Tra cứu pháp luật</span>
-          </div>
-        </a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SearchingVNlaw – Tra Cứu Pháp Luật Việt Nam</title>
+  <link rel="stylesheet" href="index.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c49a6c'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E" />
+</head>
 
-        <nav class="nav-links" id="navLinks">
-          <a href="#hero" class="nav-link">Trang chủ</a>
-          <a href="#categories" class="nav-link">Danh mục</a>
-          <a href="#about" class="nav-link">Giới thiệu</a>
-          <a href="#contact" class="nav-link">Liên hệ</a>
-        </nav>
-
-        <!-- Auth state: logged out -->
-        <div class="nav-auth" id="navAuthOut">
-          <a href="login.html" class="btn-nav-outline"
-            ><i class="fas fa-sign-in-alt"></i> Đăng nhập</a
-          >
-          <a href="login.html" class="btn-nav-solid"
-            ><i class="fas fa-user-plus"></i> Đăng ký</a
-          >
+<body>
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-scale-balanced"></i></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">SearchingVNlaw</span>
+          <span class="nav-logo-sub">Tra cứu pháp luật</span>
         </div>
+      </a>
 
-        <!-- Auth state: logged in -->
-        <div class="nav-user" id="navAuthIn" style="display: none">
-          <div class="nav-user-wrap" id="userMenuTrigger">
-            <div class="nav-avatar" id="navAvatar">
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero" class="nav-link">Trang chủ</a>
+        <a href="#categories" class="nav-link">Danh mục</a>
+        <a href="#about" class="nav-link">Giới thiệu</a>
+        <a href="#contact" class="nav-link">Liên hệ</a>
+      </nav>
+
+      <!-- Auth state: logged out -->
+      <div class="nav-auth" id="navAuthOut">
+        <a href="login.html" class="btn-nav-outline"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+        <a href="login.html" class="btn-nav-solid"><i class="fas fa-user-plus"></i> Đăng ký</a>
+      </div>
+
+      <!-- Auth state: logged in -->
+      <div class="nav-user" id="navAuthIn" style="display: none">
+        <div class="nav-user-wrap" id="userMenuTrigger">
+          <div class="nav-avatar" id="navAvatar">
+            <img src="TranHuyVu.jpg" alt="Avatar">
+          </div>
+          <span class="nav-username" id="navUsername">Trần Huy Vũ</span>
+          <i class="fas fa-chevron-down nav-chevron"></i>
+        </div>
+        <div class="nav-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dh-avatar" id="dhAvatar">
               <img src="TranHuyVu.jpg" alt="Avatar">
             </div>
-            <span class="nav-username" id="navUsername">Trần Huy Vũ</span>
-            <i class="fas fa-chevron-down nav-chevron"></i>
-          </div>
-          <div class="nav-dropdown" id="userDropdown">
-            <div class="dropdown-header">
-              <div class="dh-avatar" id="dhAvatar">
-                <img src="TranHuyVu.jpg" alt="Avatar">
-              </div>
-              <div>
-                <div class="dh-name" id="dhName">Trần Huy Vũ</div>
-                <div class="dh-email" id="dhEmail">vut510624@gmail.com</div>
-              </div>
+            <div>
+              <div class="dh-name" id="dhName">Trần Huy Vũ</div>
+              <div class="dh-email" id="dhEmail">vut510624@gmail.com</div>
             </div>
-            <hr class="dropdown-hr" />
-            <a href="index.html" class="dropdown-item"
-              ><i class="fas fa-th-large"></i> Dashboard</a
-            >
-            <a href="profile.html" class="dropdown-item"
-              ><i class="fas fa-user-circle"></i> Hồ sơ cá nhân</a
-            >
-            <a href="#admin-hub" class="dropdown-item" id="adminHubMenu"
-              ><i class="fas fa-shield-halved"></i> Trung tâm quản trị</a
-            >
-            <a href="#" class="dropdown-item"
-              ><i class="fas fa-bookmark"></i> Văn bản đã lưu</a
-            >
-            <a href="#" class="dropdown-item"
-              ><i class="fas fa-cog"></i> Cài đặt</a
-            >
-            <hr class="dropdown-hr" />
-            <button class="dropdown-item logout-btn" id="logoutBtn">
-              <i class="fas fa-sign-out-alt"></i> Đăng xuất
+          </div>
+          <hr class="dropdown-hr" />
+          <a href="index.html" class="dropdown-item"><i class="fas fa-th-large"></i> Dashboard</a>
+          <a href="profile.html" class="dropdown-item"><i class="fas fa-user-circle"></i> Hồ sơ cá nhân</a>
+          <a href="#admin-hub" class="dropdown-item" id="adminHubMenu"><i class="fas fa-shield-halved"></i> Trung tâm
+            quản trị</a>
+          <a href="#" class="dropdown-item"><i class="fas fa-bookmark"></i> Văn bản đã lưu</a>
+          <a href="#" class="dropdown-item"><i class="fas fa-cog"></i> Cài đặt</a>
+          <hr class="dropdown-hr" />
+          <button class="dropdown-item logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+          </button>
+        </div>
+      </div>
+
+      <button class="burger" id="burger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mm-header">
+      <div class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-scale-balanced"></i></div>
+        <span class="nav-logo-name">SearchingVNlaw</span>
+      </div>
+      <button class="mm-close" id="mmClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mm-nav">
+      <a href="#hero" class="mm-link"><i class="fas fa-home"></i> Trang chủ</a>
+      <a href="#categories" class="mm-link"><i class="fas fa-th-large"></i> Danh mục luật</a>
+      <a href="#about" class="mm-link"><i class="fas fa-info-circle"></i> Giới thiệu</a>
+      <a href="#contact" class="mm-link"><i class="fas fa-envelope"></i> Liên hệ</a>
+    </nav>
+    <div class="mm-auth" id="mmAuthOut">
+      <a href="login.html" class="btn-nav-outline w-full"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+      <a href="login.html" class="btn-nav-solid w-full"><i class="fas fa-user-plus"></i> Đăng ký miễn phí</a>
+    </div>
+    <div class="mm-auth" id="mmAuthIn" style="display: none">
+      <a href="index.html" class="btn-nav-solid w-full"><i class="fas fa-th-large"></i> Vào Dashboard</a>
+      <button class="btn-nav-outline w-full" id="mmLogoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-gradient"></div>
+      <div class="hero-mesh"></div>
+      <div class="hero-glow g1"></div>
+      <div class="hero-glow g2"></div>
+      <div class="hero-particles" id="particles"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-pulse"></span>
+        Cập nhật · Luật Đất Đai 2024 · NĐ 168/2024
+      </div>
+
+      <h1 class="hero-title">
+        Hiểu luật<br />
+        <span class="title-gold">bằng ngôn ngữ</span><br />
+        <span class="title-outline">đời thường</span>
+      </h1>
+
+      <p class="hero-desc">
+        Hệ thống tra cứu và giải thích văn bản pháp luật chính xác, dễ hiểu,<br class="desktop-only" />
+        cập nhật liên tục — dành cho mọi công dân Việt Nam.
+      </p>
+
+      <!-- Search -->
+      <div class="hero-search" id="heroSearch">
+        <div class="search-inner">
+          <i class="fas fa-search search-ico"></i>
+          <input type="text" id="heroSearchInput" class="search-field"
+            placeholder="Tìm luật, nghị định, điều khoản, tình huống pháp lý..." autocomplete="off" />
+
+          <select class="search-select" id="searchCategory"
+            onchange="if(this.value) window.location.href='category_laws.html?category=' + encodeURIComponent(this.value)">
+            <option value="">Danh mục</option>
+            <option value="Hiến Pháp & Văn Bản QPPL">Hiến Pháp & Văn Bản QPPL</option>
+            <option value="Tổ Chức Bộ Máy Nhà Nước">Tổ Chức Bộ Máy Nhà Nước</option>
+            <option value="Hình Sự & Tố Tụng Hình Sự">Hình Sự & Tố Tụng Hình Sự</option>
+            <option value="Dân Sự & Tố Tụng Dân Sự">Dân Sự & Tố Tụng Dân Sự</option>
+            <option value="Đất Đai & Bất Động Sản">Đất Đai & Bất Động Sản</option>
+            <option value="Kinh Tế & Thương Mại">Kinh Tế & Thương Mại</option>
+            <option value="Tài Chính & Ngân Hàng">Tài Chính & Ngân Hàng</option>
+            <option value="Lao Động & Xã Hội">Lao Động & Xã Hội</option>
+            <option value="Môi Trường & Tài Nguyên">Môi Trường & Tài Nguyên</option>
+            <option value="Giao Thông & Hạ Tầng">Giao Thông & Hạ Tầng</option>
+            <option value="Giáo Dục & KHCN">Giáo Dục & Khoa Học Công Nghệ</option>
+            <option value="Y Tế & Dược Phẩm">Y Tế & Dược Phẩm</option>
+            <option value="Văn Hóa & Truyền Thông">Văn Hóa & Truyền Thông</option>
+          </select>
+          <select class="search-select" id="searchLevel">
+            <option value="">Mức độ</option>
+            <option value="Thấp">Thấp</option>
+            <option value="Trung bình">Trung bình</option>
+            <option value="Cao">Cao</option>
+            <option value="Nghiêm trọng">Nghiêm trọng</option>
+          </select>
+          <button class="search-btn" id="heroSearchBtn">
+            <i class="fas fa-search"></i>
+            <span>Tìm kiếm</span>
+          </button>
+        </div>
+        <!-- Suggestions -->
+        <div class="search-suggest" id="searchSuggest">
+          <div class="suggest-label">
+            <i class="fas fa-fire"></i> Tìm kiếm phổ biến
+          </div>
+          <div class="suggest-chips">
+            <button class="chip" data-q="Hiến pháp 2013">
+              <i class="fas fa-landmark"></i> Hiến pháp 2013
+            </button>
+            <button class="chip" data-q="Luật Đất đai 2024">
+              <i class="fas fa-home"></i> Luật Đất đai 2024
+            </button>
+            <button class="chip" data-q="Nghị định 168 giao thông">
+              <i class="fas fa-car"></i> NĐ 168 Giao thông
+            </button>
+            <button class="chip" data-q="Lương tối thiểu vùng 2024">
+              <i class="fas fa-wallet"></i> Lương tối thiểu
+            </button>
+            <button class="chip" data-q="Tội lừa đảo điều 174">
+              <i class="fas fa-gavel"></i> Tội lừa đảo
+            </button>
+            <button class="chip" data-q="Sa thải trái luật bồi thường">
+              <i class="fas fa-user-slash"></i> Sa thải trái luật
             </button>
           </div>
         </div>
-
-        <button class="burger" id="burger">
-          <span></span><span></span><span></span>
-        </button>
+        <!-- Live dropdown -->
+        <div class="search-dropdown" id="searchDropdown" style="display: none"></div>
       </div>
-    </header>
 
-    <!-- Mobile menu -->
-    <div class="mobile-overlay" id="mobileOverlay"></div>
-    <div class="mobile-menu" id="mobileMenu">
-      <div class="mm-header">
-        <div class="nav-logo">
-          <div class="nav-logo-icon"><i class="fas fa-scale-balanced"></i></div>
-          <span class="nav-logo-name">SearchingVNlaw</span>
+      <!-- CTA -->
+      <div class="hero-cta" id="heroCta">
+        <a href="login.html" class="cta-gold" id="ctaRegister">
+          <i class="fas fa-user-plus"></i> Đăng ký miễn phí
+        </a>
+        <a href="#categories" class="cta-ghost">
+          Khám phá danh mục <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="hstat">
+          <strong>15,000+</strong><span>Văn bản pháp luật</span>
         </div>
-        <button class="mm-close" id="mmClose">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <nav class="mm-nav">
-        <a href="#hero" class="mm-link"
-          ><i class="fas fa-home"></i> Trang chủ</a
-        >
-        <a href="#categories" class="mm-link"
-          ><i class="fas fa-th-large"></i> Danh mục luật</a
-        >
-        <a href="#about" class="mm-link"
-          ><i class="fas fa-info-circle"></i> Giới thiệu</a
-        >
-        <a href="#contact" class="mm-link"
-          ><i class="fas fa-envelope"></i> Liên hệ</a
-        >
-      </nav>
-      <div class="mm-auth" id="mmAuthOut">
-        <a href="login.html" class="btn-nav-outline w-full"
-          ><i class="fas fa-sign-in-alt"></i> Đăng nhập</a
-        >
-        <a href="login.html" class="btn-nav-solid w-full"
-          ><i class="fas fa-user-plus"></i> Đăng ký miễn phí</a
-        >
-      </div>
-      <div class="mm-auth" id="mmAuthIn" style="display: none">
-        <a href="index.html" class="btn-nav-solid w-full"
-          ><i class="fas fa-th-large"></i> Vào Dashboard</a
-        >
-        <button class="btn-nav-outline w-full" id="mmLogoutBtn">
-          <i class="fas fa-sign-out-alt"></i> Đăng xuất
-        </button>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <strong>500+</strong><span>Bài giải thích</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>15</strong><span>Lĩnh vực</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>24/7</strong><span>Cập nhật</span></div>
       </div>
     </div>
 
-    <!-- ========== HERO ========== -->
-    <section class="hero" id="hero">
-      <div class="hero-bg">
-        <div class="hero-gradient"></div>
-        <div class="hero-mesh"></div>
-        <div class="hero-glow g1"></div>
-        <div class="hero-glow g2"></div>
-        <div class="hero-particles" id="particles"></div>
+    <!-- Floating card decoration -->
+    <div class="hero-deco">
+      <div class="deco-card dc1">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Trích dẫn nguyên văn</span>
       </div>
+      <div class="deco-card dc2">
+        <i class="fas fa-lightbulb"></i>
+        <span>Giải thích dễ hiểu</span>
+      </div>
+      <div class="deco-card dc3">
+        <i class="fas fa-check-circle"></i>
+        <span>Ví dụ thực tế</span>
+      </div>
+    </div>
+  </section>
 
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-pulse"></span>
-          Cập nhật · Luật Đất Đai 2024 · NĐ 168/2024
+  <!-- ========== ADMIN HUB ========== -->
+  <section class="admin-section" id="admin-hub" style="display: none">
+    <div class="container">
+      <div class="section-head admin-head">
+        <div class="section-chip">
+          <i class="fas fa-shield-halved"></i> Khu vực quản trị
         </div>
-
-        <h1 class="hero-title">
-          Hiểu luật<br />
-          <span class="title-gold">bằng ngôn ngữ</span><br />
-          <span class="title-outline">đời thường</span>
-        </h1>
-
-        <p class="hero-desc">
-          Hệ thống tra cứu và giải thích văn bản pháp luật chính xác, dễ hiểu,<br class="desktop-only" />
-          cập nhật liên tục — dành cho mọi công dân Việt Nam.
+        <h2 class="section-title">
+          Trung Tâm <span class="gold">Quản Trị</span>
+        </h2>
+        <p class="section-desc">
+          Danh sách các trang quản trị được gom về dashboard để thao tác nhanh,
+          tập trung và rõ quyền truy cập.
         </p>
-
-        <!-- Search -->
-        <div class="hero-search" id="heroSearch">
-          <div class="search-inner">
-            <i class="fas fa-search search-ico"></i>
-            <input
-              type="text"
-              id="heroSearchInput"
-              class="search-field"
-              placeholder="Tìm luật, nghị định, điều khoản, tình huống pháp lý..."
-              autocomplete="off"
-            />
-
-            <select class="search-select" id="searchLevel">
-              <option value="">Mức độ</option>
-              <option value="Thấp">Thấp</option>
-              <option value="Trung bình">Trung bình</option>
-              <option value="Cao">Cao</option>
-              <option value="Nghiêm trọng">Nghiêm trọng</option>
-            </select>
-            <button class="search-btn" id="heroSearchBtn">
-              <i class="fas fa-search"></i>
-              <span>Tìm kiếm</span>
-            </button>
-          </div>
-          <!-- Suggestions -->
-          <div class="search-suggest" id="searchSuggest">
-            <div class="suggest-label">
-              <i class="fas fa-fire"></i> Tìm kiếm phổ biến
-            </div>
-            <div class="suggest-chips">
-              <button class="chip" data-q="Hiến pháp 2013">
-                <i class="fas fa-landmark"></i> Hiến pháp 2013
-              </button>
-              <button class="chip" data-q="Luật Đất đai 2024">
-                <i class="fas fa-home"></i> Luật Đất đai 2024
-              </button>
-              <button class="chip" data-q="Nghị định 168 giao thông">
-                <i class="fas fa-car"></i> NĐ 168 Giao thông
-              </button>
-              <button class="chip" data-q="Lương tối thiểu vùng 2024">
-                <i class="fas fa-wallet"></i> Lương tối thiểu
-              </button>
-              <button class="chip" data-q="Tội lừa đảo điều 174">
-                <i class="fas fa-gavel"></i> Tội lừa đảo
-              </button>
-              <button class="chip" data-q="Sa thải trái luật bồi thường">
-                <i class="fas fa-user-slash"></i> Sa thải trái luật
-              </button>
-            </div>
-          </div>
-          <!-- Live dropdown -->
-          <div
-            class="search-dropdown"
-            id="searchDropdown"
-            style="display: none"
-          ></div>
-        </div>
-
-        <!-- CTA -->
-        <div class="hero-cta" id="heroCta">
-          <a href="login.html" class="cta-gold" id="ctaRegister">
-            <i class="fas fa-user-plus"></i> Đăng ký miễn phí
-          </a>
-          <a href="#categories" class="cta-ghost">
-            Khám phá danh mục <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <!-- Stats -->
-        <div class="hero-stats">
-          <div class="hstat">
-            <strong>15,000+</strong><span>Văn bản pháp luật</span>
-          </div>
-          <div class="hstat-div"></div>
-          <div class="hstat">
-            <strong>500+</strong><span>Bài giải thích</span>
-          </div>
-          <div class="hstat-div"></div>
-          <div class="hstat"><strong>15</strong><span>Lĩnh vực</span></div>
-          <div class="hstat-div"></div>
-          <div class="hstat"><strong>24/7</strong><span>Cập nhật</span></div>
-        </div>
       </div>
 
-      <!-- Floating card decoration -->
-      <div class="hero-deco">
-        <div class="deco-card dc1">
-          <i class="fas fa-scale-balanced"></i>
-          <span>Trích dẫn nguyên văn</span>
+      <div class="admin-grid">
+        <a href="laws.html" class="admin-card admin-card-primary">
+          <div class="admin-card-top">
+            <span class="admin-badge">Đang hoạt động</span>
+            <div class="admin-icon">
+              <i class="fas fa-gavel"></i>
+            </div>
+          </div>
+          <h3>Quản lý Luật</h3>
+          <p>
+            Thêm, sửa, xóa và tra cứu toàn bộ dữ liệu văn bản pháp luật trong hệ thống.
+          </p>
+          <div class="admin-card-foot">
+            <span>Vào trang quản lý</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <div class="admin-card admin-card-muted" aria-disabled="true">
+          <div class="admin-card-top">
+            <span class="admin-badge muted">Sắp mở</span>
+            <div class="admin-icon">
+              <i class="fas fa-bookmark"></i>
+            </div>
+          </div>
+          <h3>Quản lý Văn Bản Đã Lưu</h3>
+          <p>
+            Khu vực rà soát nội dung được lưu, đánh dấu và phân loại theo người dùng.
+          </p>
+          <div class="admin-card-foot">
+            <span>Đang lên kế hoạch</span>
+            <i class="fas fa-lock"></i>
+          </div>
         </div>
-        <div class="deco-card dc2">
-          <i class="fas fa-lightbulb"></i>
-          <span>Giải thích dễ hiểu</span>
-        </div>
-        <div class="deco-card dc3">
-          <i class="fas fa-check-circle"></i>
-          <span>Ví dụ thực tế</span>
+
+        <div class="admin-card admin-card-muted" aria-disabled="true">
+          <div class="admin-card-top">
+            <span class="admin-badge muted">Sắp mở</span>
+            <div class="admin-icon">
+              <i class="fas fa-cog"></i>
+            </div>
+          </div>
+          <h3>Cài Đặt Hệ Thống</h3>
+          <p>
+            Thiết lập quyền, cấu hình giao diện và các tham số vận hành cho hệ thống.
+          </p>
+          <div class="admin-card-foot">
+            <span>Đang lên kế hoạch</span>
+            <i class="fas fa-lock"></i>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ========== ADMIN HUB ========== -->
-    <section class="admin-section" id="admin-hub" style="display: none">
-      <div class="container">
-        <div class="section-head admin-head">
-          <div class="section-chip">
-            <i class="fas fa-shield-halved"></i> Khu vực quản trị
-          </div>
-          <h2 class="section-title">
-            Trung Tâm <span class="gold">Quản Trị</span>
-          </h2>
-          <p class="section-desc">
-            Danh sách các trang quản trị được gom về dashboard để thao tác nhanh,
-            tập trung và rõ quyền truy cập.
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-section">
+    <div class="container">
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">01</div>
+          <div class="how-icon"><i class="fas fa-quote-left"></i></div>
+          <h3>Trích dẫn nguyên văn</h3>
+          <p>
+            Toàn bộ nội dung điều luật được trích dẫn chính xác từ Công báo
+            Chính phủ, có số hiệu văn bản đầy đủ.
           </p>
         </div>
-
-        <div class="admin-grid">
-          <a href="laws.html" class="admin-card admin-card-primary">
-            <div class="admin-card-top">
-              <span class="admin-badge">Đang hoạt động</span>
-              <div class="admin-icon">
-                <i class="fas fa-gavel"></i>
-              </div>
-            </div>
-            <h3>Quản lý Luật</h3>
-            <p>
-              Thêm, sửa, xóa và tra cứu toàn bộ dữ liệu văn bản pháp luật trong hệ thống.
-            </p>
-            <div class="admin-card-foot">
-              <span>Vào trang quản lý</span>
-              <i class="fas fa-arrow-right"></i>
-            </div>
-          </a>
-
-          <div class="admin-card admin-card-muted" aria-disabled="true">
-            <div class="admin-card-top">
-              <span class="admin-badge muted">Sắp mở</span>
-              <div class="admin-icon">
-                <i class="fas fa-bookmark"></i>
-              </div>
-            </div>
-            <h3>Quản lý Văn Bản Đã Lưu</h3>
-            <p>
-              Khu vực rà soát nội dung được lưu, đánh dấu và phân loại theo người dùng.
-            </p>
-            <div class="admin-card-foot">
-              <span>Đang lên kế hoạch</span>
-              <i class="fas fa-lock"></i>
-            </div>
-          </div>
-
-          <div class="admin-card admin-card-muted" aria-disabled="true">
-            <div class="admin-card-top">
-              <span class="admin-badge muted">Sắp mở</span>
-              <div class="admin-icon">
-                <i class="fas fa-cog"></i>
-              </div>
-            </div>
-            <h3>Cài Đặt Hệ Thống</h3>
-            <p>
-              Thiết lập quyền, cấu hình giao diện và các tham số vận hành cho hệ thống.
-            </p>
-            <div class="admin-card-foot">
-              <span>Đang lên kế hoạch</span>
-              <i class="fas fa-lock"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== HOW IT WORKS ========== -->
-    <section class="how-section">
-      <div class="container">
-        <div class="how-grid">
-          <div class="how-card">
-            <div class="how-num">01</div>
-            <div class="how-icon"><i class="fas fa-quote-left"></i></div>
-            <h3>Trích dẫn nguyên văn</h3>
-            <p>
-              Toàn bộ nội dung điều luật được trích dẫn chính xác từ Công báo
-              Chính phủ, có số hiệu văn bản đầy đủ.
-            </p>
-          </div>
-          <div class="how-arrow"><i class="fas fa-chevron-right"></i></div>
-          <div class="how-card">
-            <div class="how-num">02</div>
-            <div class="how-icon"><i class="fas fa-language"></i></div>
-            <h3>Giải thích đơn giản</h3>
-            <p>
-              Mỗi điều luật được giải thích lại bằng ngôn ngữ đời thường, ai
-              cũng có thể hiểu mà không cần học luật.
-            </p>
-          </div>
-          <div class="how-arrow"><i class="fas fa-chevron-right"></i></div>
-          <div class="how-card">
-            <div class="how-num">03</div>
-            <div class="how-icon"><i class="fas fa-lightbulb"></i></div>
-            <h3>Ví dụ thực tế</h3>
-            <p>
-              Tình huống pháp lý cụ thể, mức xử phạt, quyền và nghĩa vụ — tất cả
-              được minh hoạ bằng ví dụ sát thực tế.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CATEGORIES ========== -->
-    <section class="categories-section" id="categories">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-chip">
-            <i class="fas fa-th-large"></i> Danh mục tra cứu
-          </div>
-          <h2 class="section-title">
-            15 Lĩnh Vực <span class="gold">Pháp Luật</span>
-          </h2>
-          <p class="section-desc">
-            Tất cả văn bản pháp luật được phân loại chi tiết, kèm trích dẫn
-            nguyên văn và giải thích dễ hiểu.
-            <strong>Cần đăng nhập để xem chi tiết.</strong>
+        <div class="how-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="how-card">
+          <div class="how-num">02</div>
+          <div class="how-icon"><i class="fas fa-language"></i></div>
+          <h3>Giải thích đơn giản</h3>
+          <p>
+            Mỗi điều luật được giải thích lại bằng ngôn ngữ đời thường, ai
+            cũng có thể hiểu mà không cần học luật.
           </p>
         </div>
+        <div class="how-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="how-card">
+          <div class="how-num">03</div>
+          <div class="how-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Ví dụ thực tế</h3>
+          <p>
+            Tình huống pháp lý cụ thể, mức xử phạt, quyền và nghĩa vụ — tất cả
+            được minh hoạ bằng ví dụ sát thực tế.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="cat-grid" id="catGrid">
-          <!-- II. HIẾN PHÁP & VĂN BẢN QPPL -->
-          <div class="cat-card" data-id="hien-phap" data-color="#1565C0">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #1565c0; --cl: rgba(21, 101, 192, 0.12)"
-              >
-                <i class="fas fa-landmark"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">II</span>
-                <span class="cat-count">12 văn bản</span>
-              </div>
+  <!-- ========== CATEGORIES ========== -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-chip">
+          <i class="fas fa-th-large"></i> Danh mục tra cứu
+        </div>
+        <h2 class="section-title">
+          15 Lĩnh Vực <span class="gold">Pháp Luật</span>
+        </h2>
+        <p class="section-desc">
+          Tất cả văn bản pháp luật được phân loại chi tiết, kèm trích dẫn
+          nguyên văn và giải thích dễ hiểu.
+          <strong>Cần đăng nhập để xem chi tiết.</strong>
+        </p>
+      </div>
+
+      <div class="cat-grid" id="catGrid">
+        <!-- II. HIẾN PHÁP & VĂN BẢN QPPL -->
+        <div class="cat-card" data-id="hien-phap" data-color="#1565C0">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #1565c0; --cl: rgba(21, 101, 192, 0.12)">
+              <i class="fas fa-landmark"></i>
             </div>
-            <a href="law1.html"> <h3 class="cat-title">Hiến Pháp & Văn Bản Quy Phạm Pháp Luật</h3></a>
-            <p class="cat-desc">
-              Hiến pháp 2013, Luật Ban hành QPPL — nền tảng của toàn bộ hệ thống
-              pháp luật VN
-            </p>
-            <div class="cat-tags">
-              <span class="tag">Hiến pháp 2013</span>
-              <span class="tag">Luật 80/2015</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">II</span>
+              <span class="cat-count">12 văn bản</span>
             </div>
           </div>
+          <a href="category_laws.html?category=Hiến Pháp %26 Văn Bản QPPL" class="text-decoration-none">
+            <h3 class="cat-title">Hiến Pháp & Văn Bản Quy Phạm Pháp Luật</h3>
+          </a>
+          <p class="cat-desc">
+            Hiến pháp 2013, Luật Ban hành QPPL — nền tảng của toàn bộ hệ thống
+            pháp luật VN
+          </p>
+          <div class="cat-tags">
+            <span class="tag">Hiến pháp 2013</span>
+            <span class="tag">Luật 80/2015</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
 
-          <!-- III. TỔ CHỨC BỘ MÁY -->
-          <div class="cat-card" data-id="to-chuc" data-color="#2E7D32">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #2e7d32; --cl: rgba(46, 125, 50, 0.12)"
-              >
-                <i class="fas fa-sitemap"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">III</span>
-                <span class="cat-count">18 văn bản</span>
-              </div>
+        <!-- III. TỔ CHỨC BỘ MÁY -->
+        <div class="cat-card" data-id="to-chuc" data-color="#2E7D32">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #2e7d32; --cl: rgba(46, 125, 50, 0.12)">
+              <i class="fas fa-sitemap"></i>
             </div>
+            <div class="cat-meta">
+              <span class="cat-num">III</span>
+              <span class="cat-count">18 văn bản</span>
+            </div>
+          </div>
+          <a href="category_laws.html?category=Tổ Chức Bộ Máy Nhà Nước" class="text-decoration-none">
             <h3 class="cat-title">Tổ Chức Bộ Máy Nhà Nước</h3>
-            <p class="cat-desc">
-              Luật Tổ chức Chính phủ, Quốc hội, TAND, VKSND, Chính quyền địa
-              phương
-            </p>
-            <div class="cat-tags">
-              <span class="tag">Luật TCCP 2015</span>
-              <span class="tag">Luật QH 2014</span>
+          </a>
+          <p class="cat-desc">
+            Luật Tổ chức Chính phủ, Quốc hội, TAND, VKSND, Chính quyền địa
+            phương
+          </p>
+          <div class="cat-tags">
+            <span class="tag">Luật TCCP 2015</span>
+            <span class="tag">Luật QH 2014</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- IV. HÌNH SỰ & TỐ TỤNG HÌNH SỰ -->
+        <div class="cat-card" data-id="hinh-su" data-color="#C62828">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #c62828; --cl: rgba(198, 40, 40, 0.12)">
+              <i class="fas fa-gavel"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">IV</span>
+              <span class="cat-count">24 văn bản</span>
             </div>
           </div>
-
-          <!-- IV. HÌNH SỰ & TỐ TỤNG HÌNH SỰ -->
-          <div class="cat-card" data-id="hinh-su" data-color="#C62828">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #c62828; --cl: rgba(198, 40, 40, 0.12)"
-              >
-                <i class="fas fa-gavel"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">IV</span>
-                <span class="cat-count">24 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Hình Sự %26 Tố Tụng Hình Sự" class="text-decoration-none">
             <h3 class="cat-title">Hình Sự & Tố Tụng Hình Sự</h3>
-            <p class="cat-desc">
-              BLHS 2015, BLTTHS 2015, tội phạm, hình phạt, quyền bào chữa, tố
-              tụng
-            </p>
-            <div class="cat-tags">
-              <span class="tag">BLHS 2015</span>
-              <span class="tag">BLTTHS 2015</span>
-              <span class="tag">Hot</span>
+          </a>
+          <p class="cat-desc">
+            BLHS 2015, BLTTHS 2015, tội phạm, hình phạt, quyền bào chữa, tố
+            tụng
+          </p>
+          <div class="cat-tags">
+            <span class="tag">BLHS 2015</span>
+            <span class="tag">BLTTHS 2015</span>
+            <span class="tag">Hot</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- V. DÂN SỰ & TỐ TỤNG DÂN SỰ -->
+        <div class="cat-card" data-id="dan-su" data-color="#6A1B9A">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #6a1b9a; --cl: rgba(106, 27, 154, 0.12)">
+              <i class="fas fa-file-contract"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">V</span>
+              <span class="cat-count">31 văn bản</span>
             </div>
           </div>
-
-          <!-- V. DÂN SỰ & TỐ TỤNG DÂN SỰ -->
-          <div class="cat-card" data-id="dan-su" data-color="#6A1B9A">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #6a1b9a; --cl: rgba(106, 27, 154, 0.12)"
-              >
-                <i class="fas fa-file-contract"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">V</span>
-                <span class="cat-count">31 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Dân Sự %26 Tố Tụng Dân Sự" class="text-decoration-none">
             <h3 class="cat-title">Dân Sự & Tố Tụng Dân Sự</h3>
-            <p class="cat-desc">
-              BLDS 2015, BLTTDS 2015, hợp đồng, thừa kế, tài sản, bồi thường,
-              hôn nhân gia đình
-            </p>
-            <div class="cat-tags">
-              <span class="tag">BLDS 2015</span>
-              <span class="tag">BLTTDS 2015</span>
+          </a>
+          <p class="cat-desc">
+            BLDS 2015, BLTTDS 2015, hợp đồng, thừa kế, tài sản, bồi thường,
+            hôn nhân gia đình
+          </p>
+          <div class="cat-tags">
+            <span class="tag">BLDS 2015</span>
+            <span class="tag">BLTTDS 2015</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- VI. ĐẤT ĐAI & BĐS -->
+        <div class="cat-card" data-id="dat-dai" data-color="#E65100">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #e65100; --cl: rgba(230, 81, 0, 0.12)">
+              <i class="fas fa-home"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">VI</span>
+              <span class="cat-count">28 văn bản</span>
             </div>
           </div>
-
-          <!-- VI. ĐẤT ĐAI & BĐS -->
-          <div class="cat-card" data-id="dat-dai" data-color="#E65100">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #e65100; --cl: rgba(230, 81, 0, 0.12)"
-              >
-                <i class="fas fa-home"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">VI</span>
-                <span class="cat-count">28 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Đất Đai %26 Bất Động Sản" class="text-decoration-none">
             <h3 class="cat-title">Đất Đai & Bất Động Sản</h3>
-            <p class="cat-desc">
-              Luật Đất đai 2024, Luật Nhà ở 2023, sổ đỏ, chuyển nhượng, thu hồi,
-              bồi thường đất
-            </p>
-            <div class="cat-tags">
-              <span class="tag">Luật ĐĐ 2024</span>
-              <span class="tag">Luật Nhà ở 2023</span>
-              <span class="tag">Mới</span>
+          </a>
+          <p class="cat-desc">
+            Luật Đất đai 2024, Luật Nhà ở 2023, sổ đỏ, chuyển nhượng, thu hồi,
+            bồi thường đất
+          </p>
+          <div class="cat-tags">
+            <span class="tag">Luật ĐĐ 2024</span>
+            <span class="tag">Luật Nhà ở 2023</span>
+            <span class="tag">Mới</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- VII. KINH TẾ & THƯƠNG MẠI -->
+        <div class="cat-card" data-id="kinh-te" data-color="#F57F17">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #f57f17; --cl: rgba(245, 127, 23, 0.12)">
+              <i class="fas fa-briefcase"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">VII</span>
+              <span class="cat-count">35 văn bản</span>
             </div>
           </div>
-
-          <!-- VII. KINH TẾ & THƯƠNG MẠI -->
-          <div class="cat-card" data-id="kinh-te" data-color="#F57F17">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #f57f17; --cl: rgba(245, 127, 23, 0.12)"
-              >
-                <i class="fas fa-briefcase"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">VII</span>
-                <span class="cat-count">35 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Kinh Tế %26 Thương Mại" class="text-decoration-none">
             <h3 class="cat-title">Kinh Tế & Thương Mại</h3>
-            <p class="cat-desc">
-              Luật Doanh nghiệp 2020, Luật Đầu tư 2020, Luật Thương mại 2005,
-              hợp đồng kinh tế
-            </p>
-            <div class="cat-tags">
-              <span class="tag">LDN 2020</span>
-              <span class="tag">LĐT 2020</span>
+          </a>
+          <p class="cat-desc">
+            Luật Doanh nghiệp 2020, Luật Đầu tư 2020, Luật Thương mại 2005,
+            hợp đồng kinh tế
+          </p>
+          <div class="cat-tags">
+            <span class="tag">LDN 2020</span>
+            <span class="tag">LĐT 2020</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- VIII. TÀI CHÍNH & NGÂN HÀNG -->
+        <div class="cat-card" data-id="tai-chinh" data-color="#00695C">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #00695c; --cl: rgba(0, 105, 92, 0.12)">
+              <i class="fas fa-university"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">VIII</span>
+              <span class="cat-count">22 văn bản</span>
             </div>
           </div>
-
-          <!-- VIII. TÀI CHÍNH & NGÂN HÀNG -->
-          <div class="cat-card" data-id="tai-chinh" data-color="#00695C">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #00695c; --cl: rgba(0, 105, 92, 0.12)"
-              >
-                <i class="fas fa-university"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">VIII</span>
-                <span class="cat-count">22 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Tài Chính %26 Ngân Hàng" class="text-decoration-none">
             <h3 class="cat-title">Tài Chính & Ngân Hàng</h3>
-            <p class="cat-desc">
-              Luật Ngân hàng Nhà nước, TCTD, Luật Thuế các loại, chứng khoán,
-              bảo hiểm
-            </p>
-            <div class="cat-tags">
-              <span class="tag">Luật NHNN</span>
-              <span class="tag">Luật Thuế</span>
+          </a>
+          <p class="cat-desc">
+            Luật Ngân hàng Nhà nước, TCTD, Luật Thuế các loại, chứng khoán,
+            bảo hiểm
+          </p>
+          <div class="cat-tags">
+            <span class="tag">Luật NHNN</span>
+            <span class="tag">Luật Thuế</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- IX. LAO ĐỘNG & XÃ HỘI -->
+        <div class="cat-card" data-id="lao-dong" data-color="#0277BD">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #0277bd; --cl: rgba(2, 119, 189, 0.12)">
+              <i class="fas fa-hard-hat"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">IX</span>
+              <span class="cat-count">29 văn bản</span>
             </div>
           </div>
-
-          <!-- IX. LAO ĐỘNG & XÃ HỘI -->
-          <div class="cat-card" data-id="lao-dong" data-color="#0277BD">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #0277bd; --cl: rgba(2, 119, 189, 0.12)"
-              >
-                <i class="fas fa-hard-hat"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">IX</span>
-                <span class="cat-count">29 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Lao Động %26 Xã Hội" class="text-decoration-none">
             <h3 class="cat-title">Lao Động & Xã Hội</h3>
-            <p class="cat-desc">
-              BLLĐ 2019, BHXH, lương tối thiểu vùng 2024, sa thải, nghỉ phép,
-              thai sản
-            </p>
-            <div class="cat-tags">
-              <span class="tag">BLLĐ 2019</span>
-              <span class="tag">NĐ 74/2024</span>
-              <span class="tag">Hot</span>
+          </a>
+          <p class="cat-desc">
+            BLLĐ 2019, BHXH, lương tối thiểu vùng 2024, sa thải, nghỉ phép,
+            thai sản
+          </p>
+          <div class="cat-tags">
+            <span class="tag">BLLĐ 2019</span>
+            <span class="tag">NĐ 74/2024</span>
+            <span class="tag">Hot</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- X. MÔI TRƯỜNG & TÀI NGUYÊN -->
+        <div class="cat-card" data-id="moi-truong" data-color="#2E7D32">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #388e3c; --cl: rgba(56, 142, 60, 0.12)">
+              <i class="fas fa-leaf"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">X</span>
+              <span class="cat-count">19 văn bản</span>
             </div>
           </div>
-
-          <!-- X. MÔI TRƯỜNG & TÀI NGUYÊN -->
-          <div class="cat-card" data-id="moi-truong" data-color="#2E7D32">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #388e3c; --cl: rgba(56, 142, 60, 0.12)"
-              >
-                <i class="fas fa-leaf"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">X</span>
-                <span class="cat-count">19 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Môi Trường %26 Tài Nguyên" class="text-decoration-none">
             <h3 class="cat-title">Môi Trường & Tài Nguyên</h3>
-            <p class="cat-desc">
-              Luật BVMT 2020, Luật Tài nguyên nước, khoáng sản, xử phạt ô nhiễm
-              môi trường
-            </p>
-            <div class="cat-tags">
-              <span class="tag">LBVMT 2020</span>
-              <span class="tag">NĐ 45/2022</span>
+          </a>
+          <p class="cat-desc">
+            Luật BVMT 2020, Luật Tài nguyên nước, khoáng sản, xử phạt ô nhiễm
+            môi trường
+          </p>
+          <div class="cat-tags">
+            <span class="tag">LBVMT 2020</span>
+            <span class="tag">NĐ 45/2022</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- XI. GIAO THÔNG & HẠ TẦNG -->
+        <div class="cat-card" data-id="giao-thong" data-color="#AD1457">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #ad1457; --cl: rgba(173, 20, 87, 0.12)">
+              <i class="fas fa-traffic-light"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">XI</span>
+              <span class="cat-count">17 văn bản</span>
             </div>
           </div>
-
-          <!-- XI. GIAO THÔNG & HẠ TẦNG -->
-          <div class="cat-card" data-id="giao-thong" data-color="#AD1457">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #ad1457; --cl: rgba(173, 20, 87, 0.12)"
-              >
-                <i class="fas fa-traffic-light"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">XI</span>
-                <span class="cat-count">17 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Giao Thông %26 Hạ Tầng" class="text-decoration-none">
             <h3 class="cat-title">Giao Thông & Hạ Tầng</h3>
-            <p class="cat-desc">
-              Luật GTĐB, NĐ 168/2024, phạt nồng độ cồn, tốc độ, xây dựng hạ tầng
-            </p>
-            <div class="cat-tags">
-              <span class="tag">NĐ 168/2024</span>
-              <span class="tag">Mới 2025</span>
+          </a>
+          <p class="cat-desc">
+            Luật GTĐB, NĐ 168/2024, phạt nồng độ cồn, tốc độ, xây dựng hạ tầng
+          </p>
+          <div class="cat-tags">
+            <span class="tag">NĐ 168/2024</span>
+            <span class="tag">Mới 2025</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- XII. GIÁO DỤC & KH-CN -->
+        <div class="cat-card" data-id="giao-duc" data-color="#283593">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #283593; --cl: rgba(40, 53, 147, 0.12)">
+              <i class="fas fa-graduation-cap"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">XII</span>
+              <span class="cat-count">14 văn bản</span>
             </div>
           </div>
-
-          <!-- XII. GIÁO DỤC & KH-CN -->
-          <div class="cat-card" data-id="giao-duc" data-color="#283593">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #283593; --cl: rgba(40, 53, 147, 0.12)"
-              >
-                <i class="fas fa-graduation-cap"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">XII</span>
-                <span class="cat-count">14 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Giáo Dục %26 KHCN" class="text-decoration-none">
             <h3 class="cat-title">Giáo Dục & Khoa Học Công Nghệ</h3>
-            <p class="cat-desc">
-              Luật Giáo dục 2019, Luật GDĐH, sở hữu trí tuệ, chuyển giao công
-              nghệ, AI
-            </p>
-            <div class="cat-tags">
-              <span class="tag">Luật GD 2019</span>
-              <span class="tag">Luật SHTT</span>
+          </a>
+          <p class="cat-desc">
+            Luật Giáo dục 2019, Luật GDĐH, sở hữu trí tuệ, chuyển giao công
+            nghệ, AI
+          </p>
+          <div class="cat-tags">
+            <span class="tag">Luật GD 2019</span>
+            <span class="tag">Luật SHTT</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- XIII. Y TẾ / DƯỢC PHẨM -->
+        <div class="cat-card" data-id="y-te" data-color="#00838F">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #00838f; --cl: rgba(0, 131, 143, 0.12)">
+              <i class="fas fa-heartbeat"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">XIII</span>
+              <span class="cat-count">21 văn bản</span>
             </div>
           </div>
-
-          <!-- XIII. Y TẾ / DƯỢC PHẨM -->
-          <div class="cat-card" data-id="y-te" data-color="#00838F">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #00838f; --cl: rgba(0, 131, 143, 0.12)"
-              >
-                <i class="fas fa-heartbeat"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">XIII</span>
-                <span class="cat-count">21 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Y Tế %26 Dược Phẩm" class="text-decoration-none">
             <h3 class="cat-title">Y Tế & Dược Phẩm</h3>
-            <p class="cat-desc">
-              Luật Khám chữa bệnh 2023, Luật Dược 2016, BHYT, an toàn thực phẩm,
-              ma túy
-            </p>
-            <div class="cat-tags">
-              <span class="tag">LKCB 2023</span>
-              <span class="tag">Luật Dược</span>
+          </a>
+          <p class="cat-desc">
+            Luật Khám chữa bệnh 2023, Luật Dược 2016, BHYT, an toàn thực phẩm,
+            ma túy
+          </p>
+          <div class="cat-tags">
+            <span class="tag">LKCB 2023</span>
+            <span class="tag">Luật Dược</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- XIV. VĂN HÓA & TRUYỀN THÔNG -->
+        <div class="cat-card" data-id="van-hoa" data-color="#7B1FA2">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #7b1fa2; --cl: rgba(123, 31, 162, 0.12)">
+              <i class="fas fa-photo-video"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">XIV</span>
+              <span class="cat-count">13 văn bản</span>
             </div>
           </div>
-
-          <!-- XIV. VĂN HÓA & TRUYỀN THÔNG -->
-          <div class="cat-card" data-id="van-hoa" data-color="#7B1FA2">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #7b1fa2; --cl: rgba(123, 31, 162, 0.12)"
-              >
-                <i class="fas fa-photo-video"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">XIV</span>
-                <span class="cat-count">13 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Văn Hóa %26 Truyền Thông" class="text-decoration-none">
             <h3 class="cat-title">Văn Hóa & Truyền Thông</h3>
-            <p class="cat-desc">
-              Luật Báo chí, An ninh mạng, Luật Điện ảnh, quảng cáo, xuất bản,
-              bản quyền
-            </p>
-            <div class="cat-tags">
-              <span class="tag">Luật BC 2016</span>
-              <span class="tag">Luật ANM 2018</span>
+          </a>
+          <p class="cat-desc">
+            Luật Báo chí, An ninh mạng, Luật Điện ảnh, quảng cáo, xuất bản,
+            bản quyền
+          </p>
+          <div class="cat-tags">
+            <span class="tag">Luật BC 2016</span>
+            <span class="tag">Luật ANM 2018</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- XV. QUỐC PHÒNG & AN NINH -->
+        <div class="cat-card" data-id="quoc-phong" data-color="#4E342E">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #4e342e; --cl: rgba(78, 52, 46, 0.12)">
+              <i class="fas fa-shield-alt"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">XV</span>
+              <span class="cat-count">11 văn bản</span>
             </div>
           </div>
-
-          <!-- XV. QUỐC PHÒNG & AN NINH -->
-          <div class="cat-card" data-id="quoc-phong" data-color="#4E342E">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #4e342e; --cl: rgba(78, 52, 46, 0.12)"
-              >
-                <i class="fas fa-shield-alt"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">XV</span>
-                <span class="cat-count">11 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Quốc Phòng %26 An Ninh" class="text-decoration-none">
             <h3 class="cat-title">Quốc Phòng & An Ninh</h3>
-            <p class="cat-desc">
-              Luật Quốc phòng 2018, Luật Công an nhân dân, nghĩa vụ quân sự, an
-              ninh quốc gia
-            </p>
-            <div class="cat-tags">
-              <span class="tag">Luật QP 2018</span>
-              <span class="tag">Luật CAND</span>
+          </a>
+          <p class="cat-desc">
+            Luật Quốc phòng 2018, Luật Công an nhân dân, nghĩa vụ quân sự, an
+            ninh quốc gia
+          </p>
+          <div class="cat-tags">
+            <span class="tag">Luật QP 2018</span>
+            <span class="tag">Luật CAND</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- XVI. ĐỐI NGOẠI & TƯ PHÁP -->
+        <div class="cat-card" data-id="doi-ngoai" data-color="#1A237E">
+          <div class="cat-header">
+            <div class="cat-icon-box" style="--cc: #1a237e; --cl: rgba(26, 35, 126, 0.12)">
+              <i class="fas fa-globe-asia"></i>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="cat-meta">
+              <span class="cat-num">XVI</span>
+              <span class="cat-count">16 văn bản</span>
             </div>
           </div>
-
-          <!-- XVI. ĐỐI NGOẠI & TƯ PHÁP -->
-          <div class="cat-card" data-id="doi-ngoai" data-color="#1A237E">
-            <div class="cat-header">
-              <div
-                class="cat-icon-box"
-                style="--cc: #1a237e; --cl: rgba(26, 35, 126, 0.12)"
-              >
-                <i class="fas fa-globe-asia"></i>
-              </div>
-              <div class="cat-meta">
-                <span class="cat-num">XVI</span>
-                <span class="cat-count">16 văn bản</span>
-              </div>
-            </div>
+          <a href="category_laws.html?category=Đối Ngoại %26 Tư Pháp" class="text-decoration-none">
             <h3 class="cat-title">Đối Ngoại & Tư Pháp</h3>
-            <p class="cat-desc">
-              Luật Điều ước quốc tế, Luật Tương trợ tư pháp, hộ tịch, quốc tịch,
-              xuất nhập cảnh
-            </p>
-            <div class="cat-tags">
-              <span class="tag">Luật ĐƯQT 2016</span>
-              <span class="tag">Luật Hộ tịch</span>
+          </a>
+          <p class="cat-desc">
+            Luật Điều ước quốc tế, Luật Tương trợ tư pháp, hộ tịch, quốc tịch,
+            xuất nhập cảnh
+          </p>
+          <div class="cat-tags">
+            <span class="tag">Luật ĐƯQT 2016</span>
+            <span class="tag">Luật Hộ tịch</span>
+          </div>
+          <div class="cat-footer">
+            <span class="cat-lock"><i class="fas fa-lock"></i> Đăng nhập để xem</span>
+            <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+      <!-- end cat-grid -->
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left">
+          <div class="section-chip">
+            <i class="fas fa-info-circle"></i> Về chúng tôi
+          </div>
+          <h2 class="section-title">
+            Tại Sao Chọn <span class="gold">SearchingVNlaw?</span>
+          </h2>
+          <p class="about-desc">
+            Chúng tôi tin rằng mọi công dân đều có quyền hiểu rõ luật pháp bảo
+            vệ mình. SearchingVNlaw ra đời để biến những văn bản pháp lý phức
+            tạp thành kiến thức dễ tiếp cận.
+          </p>
+          <div class="about-features">
+            <div class="about-feat">
+              <div class="af-icon"><i class="fas fa-check"></i></div>
+              <div>
+                <strong>Trích dẫn nguyên văn chính xác</strong>
+                <p>
+                  Mọi nội dung đều được trích từ Công báo Chính phủ và các
+                  nguồn chính thức
+                </p>
+              </div>
             </div>
-            <div class="cat-footer">
-              <span class="cat-lock"
-                ><i class="fas fa-lock"></i> Đăng nhập để xem</span
-              >
-              <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+            <div class="about-feat">
+              <div class="af-icon"><i class="fas fa-check"></i></div>
+              <div>
+                <strong>Cập nhật liên tục, kịp thời</strong>
+                <p>
+                  Luật mới, nghị định sửa đổi được cập nhật trong vòng 24 giờ
+                  ban hành
+                </p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="af-icon"><i class="fas fa-check"></i></div>
+              <div>
+                <strong>Giải thích theo 3 cấp độ</strong>
+                <p>Nguyên văn → Giải thích đơn giản → Ví dụ thực tế cụ thể</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="af-icon"><i class="fas fa-check"></i></div>
+              <div>
+                <strong>Hoàn toàn miễn phí</strong>
+                <p>
+                  Đăng ký tài khoản miễn phí, không cần thẻ tín dụng, không
+                  giới hạn
+                </p>
+              </div>
             </div>
           </div>
         </div>
-        <!-- end cat-grid -->
-      </div>
-    </section>
-
-    <!-- ========== RECENT UPDATES ========== -->
-    <section class="updates-section">
-      <div class="container">
-          <div class="updates-header-flex" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
-            <div class="updates-header-left">
-              <div class="section-chip">
-                <i class="fas fa-bell"></i> Cập nhật mới nhất
-              </div>
-              <h2 class="section-title" style="margin-bottom: 0;">
-                Văn Bản <span class="gold">Vừa Cập Nhật</span>
-              </h2>
+        <div class="about-right">
+          <div class="about-stats-box">
+            <div class="asb-item">
+              <span class="asb-num">15,000+</span>
+              <span class="asb-label">Văn bản pháp luật</span>
             </div>
-            <div class="updates-filter-wrap" style="display: flex; gap: 10px;">
+            <div class="asb-item">
+              <span class="asb-num">500+</span>
+              <span class="asb-label">Bài viết giải thích</span>
+            </div>
+            <div class="asb-item">
+              <span class="asb-num">120K+</span>
+              <span class="asb-label">Người dùng tin tưởng</span>
+            </div>
+            <div class="asb-item">
+              <span class="asb-num">15</span>
+              <span class="asb-label">Lĩnh vực pháp luật</span>
+            </div>
+          </div>
+          <div class="about-quote">
+            <i class="fas fa-quote-left"></i>
+            <p>
+              "Pháp luật là để bảo vệ người dân. Hiểu luật là quyền của mỗi
+              công dân."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-              <select class="search-select" id="updateLevelFilter" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(199, 162, 111, 0.3); color: var(--text-light); padding: 8px 16px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; outline: none; transition: all 0.3s ease; cursor: pointer;">
-                <option value="">Tất cả mức độ</option>
-                <option value="Thấp">Thấp</option>
-                <option value="Trung bình">Trung bình</option>
-                <option value="Cao">Cao</option>
-                <option value="Nghiêm trọng">Nghiêm trọng</option>
+  <!-- ========== CTA REGISTER ========== -->
+  <section class="cta-section" id="register">
+    <div class="cta-bg-glow"></div>
+    <div class="cta-content">
+      <div class="cta-icon-big"><i class="fas fa-scale-balanced"></i></div>
+      <h2>
+        Bắt đầu tra cứu pháp luật<br /><span class="gold">hoàn toàn miễn phí</span>
+      </h2>
+      <p>
+        Tạo tài khoản trong 30 giây để truy cập đầy đủ 15 lĩnh vực pháp
+        luật,<br class="desktop-only" />tra cứu văn bản, đọc giải thích và xem
+        ví dụ thực tế.
+      </p>
+      <div class="cta-actions">
+        <a href="login.html" class="cta-gold lg" id="ctaBottom">
+          <i class="fas fa-user-plus"></i> Tạo tài khoản miễn phí
+        </a>
+        <a href="login.html" class="cta-ghost-dark">Đã có tài khoản? Đăng nhập →</a>
+      </div>
+      <p class="cta-note">
+        <i class="fas fa-shield-alt"></i> Bảo mật tuyệt đối &nbsp;·&nbsp;
+        <i class="fas fa-ban"></i> Không spam &nbsp;·&nbsp;
+        <i class="fas fa-gift"></i> Miễn phí hoàn toàn
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-chip">
+            <i class="fas fa-envelope"></i> Liên hệ
+          </div>
+          <h2 class="section-title">
+            Hỗ Trợ & <span class="gold">Phản Hồi</span>
+          </h2>
+          <p class="contact-desc">
+            Có câu hỏi về văn bản pháp luật, gặp lỗi hệ thống hoặc muốn đóng
+            góp nội dung? Chúng tôi luôn lắng nghe.
+          </p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <strong>Email hỗ trợ</strong>
+                <span>hotro@searchingvnlaw.vn</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <strong>Hotline pháp lý miễn phí</strong>
+                <span>1900 6179 (8:00 – 20:00 hàng ngày)</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <strong>Địa chỉ</strong>
+                <span>Tầng 5, 268 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <strong>Thời gian phản hồi</strong>
+                <span>Trong vòng 24 giờ làm việc</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm" onsubmit="submitContact(event)">
+            <div class="cf-row">
+              <div class="cf-group">
+                <label><i class="fas fa-user"></i> Họ và tên</label>
+                <input type="text" placeholder="Nguyễn Văn A" required />
+              </div>
+              <div class="cf-group">
+                <label><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" placeholder="email@domain.com" required />
+              </div>
+            </div>
+            <div class="cf-group">
+              <label><i class="fas fa-tag"></i> Chủ đề</label>
+              <select>
+                <option>Câu hỏi tra cứu pháp luật</option>
+                <option>Báo lỗi nội dung văn bản</option>
+                <option>Đề xuất tính năng mới</option>
+                <option>Hợp tác / Đối tác</option>
+                <option>Khác</option>
               </select>
             </div>
-          </div>
-        <div class="updates-grid" id="updatesGrid">
-          <div class="update-card new">
-            <div class="update-badge new">Mới</div>
-            <div class="update-body">
-              <span class="update-cat"
-                ><i class="fas fa-home"></i> Đất đai</span
-              >
-              <h4>Luật Đất Đai 2024 – Luật số 31/2024/QH15</h4>
-              <p>
-                Bảng giá đất mới, thu hồi đất, bồi thường theo giá thị trường
-              </p>
+            <div class="cf-group">
+              <label><i class="fas fa-comment"></i> Nội dung</label>
+              <textarea rows="4" placeholder="Mô tả chi tiết câu hỏi hoặc vấn đề của bạn..." required></textarea>
             </div>
-            <div class="update-foot">
-              <span class="update-date"
-                ><i class="fas fa-calendar"></i> 01/08/2024</span
-              >
-              <a href="login.html" class="update-link"
-                >Xem chi tiết <i class="fas fa-arrow-right"></i
-              ></a>
+            <button type="submit" class="cf-submit">
+              <i class="fas fa-paper-plane"></i> Gửi liên hệ
+            </button>
+            <div class="cf-success" id="cfSuccess" style="display: none">
+              <i class="fas fa-check-circle"></i> Đã gửi thành công! Chúng tôi
+              sẽ phản hồi trong 24 giờ.
             </div>
-          </div>
-          <div class="update-card hot">
-            <div class="update-badge hot">Hot</div>
-            <div class="update-body">
-              <span class="update-cat"
-                ><i class="fas fa-car"></i> Giao thông</span
-              >
-              <h4>Nghị định 168/2024/NĐ-CP – Xử phạt VPHC GT</h4>
-              <p>Tăng mức phạt nồng độ cồn, tốc độ, vượt đèn đỏ từ 1/1/2025</p>
-            </div>
-            <div class="update-foot">
-              <span class="update-date"
-                ><i class="fas fa-calendar"></i> 01/01/2025</span
-              >
-              <a href="login.html" class="update-link"
-                >Xem chi tiết <i class="fas fa-arrow-right"></i
-              ></a>
-            </div>
-          </div>
-          <div class="update-card">
-            <div class="update-badge">Update</div>
-            <div class="update-body">
-              <span class="update-cat"
-                ><i class="fas fa-hard-hat"></i> Lao động</span
-              >
-              <h4>Nghị định 74/2024/NĐ-CP – Lương tối thiểu vùng</h4>
-              <p>Vùng I: 4.960.000đ/tháng – Hiệu lực từ 1/7/2024</p>
-            </div>
-            <div class="update-foot">
-              <span class="update-date"
-                ><i class="fas fa-calendar"></i> 01/07/2024</span
-              >
-              <a href="login.html" class="update-link"
-                >Xem chi tiết <i class="fas fa-arrow-right"></i
-              ></a>
-            </div>
-          </div>
-          <div class="update-card">
-            <div class="update-badge">Mới</div>
-            <div class="update-body">
-              <span class="update-cat"
-                ><i class="fas fa-heartbeat"></i> Y tế</span
-              >
-              <h4>Luật Khám Bệnh, Chữa Bệnh 2023 (Luật 15/2023)</h4>
-              <p>Quyền của người bệnh, phí dịch vụ y tế, cơ sở hành nghề</p>
-            </div>
-            <div class="update-foot">
-              <span class="update-date"
-                ><i class="fas fa-calendar"></i> 01/01/2024</span
-              >
-              <a href="login.html" class="update-link"
-                >Xem chi tiết <i class="fas fa-arrow-right"></i
-              ></a>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-40">
-          <a href="login.html" class="btn-view-all"
-            ><i class="fas fa-list"></i> Xem tất cả văn bản cập nhật</a
-          >
+          </form>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ========== ABOUT ========== -->
-    <section class="about-section" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-left">
-            <div class="section-chip">
-              <i class="fas fa-info-circle"></i> Về chúng tôi
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo footer-logo">
+            <div class="nav-logo-icon">
+              <i class="fas fa-scale-balanced"></i>
             </div>
-            <h2 class="section-title">
-              Tại Sao Chọn <span class="gold">SearchingVNlaw?</span>
-            </h2>
-            <p class="about-desc">
-              Chúng tôi tin rằng mọi công dân đều có quyền hiểu rõ luật pháp bảo
-              vệ mình. SearchingVNlaw ra đời để biến những văn bản pháp lý phức
-              tạp thành kiến thức dễ tiếp cận.
-            </p>
-            <div class="about-features">
-              <div class="about-feat">
-                <div class="af-icon"><i class="fas fa-check"></i></div>
-                <div>
-                  <strong>Trích dẫn nguyên văn chính xác</strong>
-                  <p>
-                    Mọi nội dung đều được trích từ Công báo Chính phủ và các
-                    nguồn chính thức
-                  </p>
-                </div>
-              </div>
-              <div class="about-feat">
-                <div class="af-icon"><i class="fas fa-check"></i></div>
-                <div>
-                  <strong>Cập nhật liên tục, kịp thời</strong>
-                  <p>
-                    Luật mới, nghị định sửa đổi được cập nhật trong vòng 24 giờ
-                    ban hành
-                  </p>
-                </div>
-              </div>
-              <div class="about-feat">
-                <div class="af-icon"><i class="fas fa-check"></i></div>
-                <div>
-                  <strong>Giải thích theo 3 cấp độ</strong>
-                  <p>Nguyên văn → Giải thích đơn giản → Ví dụ thực tế cụ thể</p>
-                </div>
-              </div>
-              <div class="about-feat">
-                <div class="af-icon"><i class="fas fa-check"></i></div>
-                <div>
-                  <strong>Hoàn toàn miễn phí</strong>
-                  <p>
-                    Đăng ký tài khoản miễn phí, không cần thẻ tín dụng, không
-                    giới hạn
-                  </p>
-                </div>
-              </div>
+            <div class="nav-logo-text">
+              <span class="nav-logo-name">SearchingVNlaw</span>
+              <span class="nav-logo-sub">Tra cứu pháp luật Việt Nam</span>
             </div>
-          </div>
-          <div class="about-right">
-            <div class="about-stats-box">
-              <div class="asb-item">
-                <span class="asb-num">15,000+</span>
-                <span class="asb-label">Văn bản pháp luật</span>
-              </div>
-              <div class="asb-item">
-                <span class="asb-num">500+</span>
-                <span class="asb-label">Bài viết giải thích</span>
-              </div>
-              <div class="asb-item">
-                <span class="asb-num">120K+</span>
-                <span class="asb-label">Người dùng tin tưởng</span>
-              </div>
-              <div class="asb-item">
-                <span class="asb-num">15</span>
-                <span class="asb-label">Lĩnh vực pháp luật</span>
-              </div>
-            </div>
-            <div class="about-quote">
-              <i class="fas fa-quote-left"></i>
-              <p>
-                "Pháp luật là để bảo vệ người dân. Hiểu luật là quyền của mỗi
-                công dân."
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CTA REGISTER ========== -->
-    <section class="cta-section" id="register">
-      <div class="cta-bg-glow"></div>
-      <div class="cta-content">
-        <div class="cta-icon-big"><i class="fas fa-scale-balanced"></i></div>
-        <h2>
-          Bắt đầu tra cứu pháp luật<br /><span class="gold"
-            >hoàn toàn miễn phí</span
-          >
-        </h2>
-        <p>
-          Tạo tài khoản trong 30 giây để truy cập đầy đủ 15 lĩnh vực pháp
-          luật,<br class="desktop-only" />tra cứu văn bản, đọc giải thích và xem
-          ví dụ thực tế.
-        </p>
-        <div class="cta-actions">
-          <a href="login.html" class="cta-gold lg" id="ctaBottom">
-            <i class="fas fa-user-plus"></i> Tạo tài khoản miễn phí
           </a>
-          <a href="login.html" class="cta-ghost-dark"
-            >Đã có tài khoản? Đăng nhập →</a
-          >
-        </div>
-        <p class="cta-note">
-          <i class="fas fa-shield-alt"></i> Bảo mật tuyệt đối &nbsp;·&nbsp;
-          <i class="fas fa-ban"></i> Không spam &nbsp;·&nbsp;
-          <i class="fas fa-gift"></i> Miễn phí hoàn toàn
-        </p>
-      </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info">
-            <div class="section-chip">
-              <i class="fas fa-envelope"></i> Liên hệ
-            </div>
-            <h2 class="section-title">
-              Hỗ Trợ & <span class="gold">Phản Hồi</span>
-            </h2>
-            <p class="contact-desc">
-              Có câu hỏi về văn bản pháp luật, gặp lỗi hệ thống hoặc muốn đóng
-              góp nội dung? Chúng tôi luôn lắng nghe.
-            </p>
-            <div class="contact-list">
-              <div class="contact-item">
-                <div class="ci-icon"><i class="fas fa-envelope"></i></div>
-                <div>
-                  <strong>Email hỗ trợ</strong>
-                  <span>hotro@searchingvnlaw.vn</span>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="ci-icon"><i class="fas fa-phone"></i></div>
-                <div>
-                  <strong>Hotline pháp lý miễn phí</strong>
-                  <span>1900 6179 (8:00 – 20:00 hàng ngày)</span>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
-                <div>
-                  <strong>Địa chỉ</strong>
-                  <span>Tầng 5, 268 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội</span>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="ci-icon"><i class="fas fa-clock"></i></div>
-                <div>
-                  <strong>Thời gian phản hồi</strong>
-                  <span>Trong vòng 24 giờ làm việc</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="contact-form-wrap">
-            <form
-              class="contact-form"
-              id="contactForm"
-              onsubmit="submitContact(event)"
-            >
-              <div class="cf-row">
-                <div class="cf-group">
-                  <label><i class="fas fa-user"></i> Họ và tên</label>
-                  <input type="text" placeholder="Nguyễn Văn A" required />
-                </div>
-                <div class="cf-group">
-                  <label><i class="fas fa-envelope"></i> Email</label>
-                  <input type="email" placeholder="email@domain.com" required />
-                </div>
-              </div>
-              <div class="cf-group">
-                <label><i class="fas fa-tag"></i> Chủ đề</label>
-                <select>
-                  <option>Câu hỏi tra cứu pháp luật</option>
-                  <option>Báo lỗi nội dung văn bản</option>
-                  <option>Đề xuất tính năng mới</option>
-                  <option>Hợp tác / Đối tác</option>
-                  <option>Khác</option>
-                </select>
-              </div>
-              <div class="cf-group">
-                <label><i class="fas fa-comment"></i> Nội dung</label>
-                <textarea
-                  rows="4"
-                  placeholder="Mô tả chi tiết câu hỏi hoặc vấn đề của bạn..."
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" class="cf-submit">
-                <i class="fas fa-paper-plane"></i> Gửi liên hệ
-              </button>
-              <div class="cf-success" id="cfSuccess" style="display: none">
-                <i class="fas fa-check-circle"></i> Đã gửi thành công! Chúng tôi
-                sẽ phản hồi trong 24 giờ.
-              </div>
-            </form>
+          <p class="footer-brand-desc">
+            Hệ thống tra cứu văn bản pháp luật Việt Nam chính xác, dễ hiểu,
+            cập nhật liên tục. Kiến thức pháp lý dành cho mọi công dân.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="fsocial" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="fsocial" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="fsocial" aria-label="Zalo"><span
+                style="font-size: 0.7rem; font-weight: 800">Zalo</span></a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ========== FOOTER ========== -->
-    <footer class="site-footer">
-      <div class="footer-main">
-        <div class="footer-container">
-          <div class="footer-brand">
-            <a href="index.html" class="nav-logo footer-logo">
-              <div class="nav-logo-icon">
-                <i class="fas fa-scale-balanced"></i>
-              </div>
-              <div class="nav-logo-text">
-                <span class="nav-logo-name">SearchingVNlaw</span>
-                <span class="nav-logo-sub">Tra cứu pháp luật Việt Nam</span>
-              </div>
-            </a>
-            <p class="footer-brand-desc">
-              Hệ thống tra cứu văn bản pháp luật Việt Nam chính xác, dễ hiểu,
-              cập nhật liên tục. Kiến thức pháp lý dành cho mọi công dân.
-            </p>
-            <div class="footer-socials">
-              <a href="#" class="fsocial" aria-label="Facebook"
-                ><i class="fab fa-facebook-f"></i
-              ></a>
-              <a href="#" class="fsocial" aria-label="YouTube"
-                ><i class="fab fa-youtube"></i
-              ></a>
-              <a href="#" class="fsocial" aria-label="Zalo"
-                ><span style="font-size: 0.7rem; font-weight: 800"
-                  >Zalo</span
-                ></a
-              >
-            </div>
-          </div>
-          <div class="footer-col">
-            <h4>Danh mục luật</h4>
-            <ul>
-              <li>
-                <a href="login.html"
-                  ><i class="fas fa-landmark"></i> Hiến Pháp & QPPL</a
-                >
-              </li>
-              <li>
-                <a href="login.html"
-                  ><i class="fas fa-sitemap"></i> Tổ Chức Bộ Máy</a
-                >
-              </li>
-              <li>
+        <div class="footer-col">
+          <h4>Danh mục luật</h4>
+          <ul>
+            <li>
+              <a href="login.html"><i class="fas fa-landmark"></i> Hiến Pháp & QPPL</a>
+            </li>
+            <li>
+              <a href="login.html"><i class="fas fa-sitemap"></i> Tổ Chức Bộ Máy</a>
+            </li>
+            <li>
               <div class="footer-col">
-            <h4>Hỗ trợ</h4>
-            <ul>
-              <li>
-                <a href="#contact"><i class="fas fa-envelope"></i> Liên hệ</a>
-              </li>
-              <li>
-                <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
-              </li>
-              <li>
-                <a href="#"><i class="fas fa-book"></i> Hướng dẫn</a>
-              </li>
-              <li>
-                <a href="login.html"
-                  ><i class="fas fa-sign-in-alt"></i> Đăng nhập</a
-                >
-              </li>
-              <li>
-                <a href="login.html"
-                  ><i class="fas fa-user-plus"></i> Đăng ký miễn phí</a
-                >
-              </li>
-              <li>
-                <a href="https://thuvienphapluat.vn" target="_blank"
-                  ><i class="fas fa-external-link-alt"></i> Thư viện PL</a
-                >
-              </li>
-              <li>
-                <a href="https://moj.gov.vn" target="_blank"
-                  ><i class="fas fa-external-link-alt"></i> Bộ Tư pháp</a
-                >
-              </li>
-            </ul>
-          </div>
+                <h4>Hỗ trợ</h4>
+                <ul>
+                  <li>
+                    <a href="#contact"><i class="fas fa-envelope"></i> Liên hệ</a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fas fa-book"></i> Hướng dẫn</a>
+                  </li>
+                  <li>
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+                  </li>
+                  <li>
+                    <a href="login.html"><i class="fas fa-user-plus"></i> Đăng ký miễn phí</a>
+                  </li>
+                  <li>
+                    <a href="https://thuvienphapluat.vn" target="_blank"><i class="fas fa-external-link-alt"></i> Thư
+                      viện PL</a>
+                  </li>
+                  <li>
+                    <a href="https://moj.gov.vn" target="_blank"><i class="fas fa-external-link-alt"></i> Bộ Tư pháp</a>
+                  </li>
+                </ul>
+              </div>
         </div>
       </div>
 
@@ -1296,277 +1089,274 @@
             <a href="#">Cookie</a>
             <a href="#">Miễn trừ trách nhiệm</a>
           </div>
-          <button
-            class="back-top-btn"
-            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-          >
+          <button class="back-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
             <i class="fas fa-arrow-up"></i> Lên đầu
           </button>
         </div>
       </div>
-    </footer>
+  </footer>
 
-    <!-- Auth Modal (shown when clicking locked category while logged out) -->
-    <div class="auth-modal-overlay" id="authModal" style="display: none">
-      <div class="auth-modal">
-        <button class="modal-close" id="modalClose">
-          <i class="fas fa-times"></i>
-        </button>
-        <div class="modal-icon"><i class="fas fa-lock"></i></div>
-        <h3>Cần đăng nhập để xem nội dung này</h3>
-        <p>
-          Tạo tài khoản miễn phí để truy cập đầy đủ 15 lĩnh vực pháp luật với
-          trích dẫn nguyên văn, giải thích dễ hiểu và ví dụ thực tế.
-        </p>
-        <div class="modal-actions">
-          <a href="login.html" class="cta-gold"
-            ><i class="fas fa-user-plus"></i> Đăng ký miễn phí</a
-          >
-          <a href="login.html" class="modal-login-link"
-            >Đã có tài khoản? Đăng nhập →</a
-          >
+  <!-- Auth Modal (shown when clicking locked category while logged out) -->
+  <div class="auth-modal-overlay" id="authModal" style="display: none">
+    <div class="auth-modal">
+      <button class="modal-close" id="modalClose">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="modal-icon"><i class="fas fa-lock"></i></div>
+      <h3>Cần đăng nhập để xem nội dung này</h3>
+      <p>
+        Tạo tài khoản miễn phí để truy cập đầy đủ 15 lĩnh vực pháp luật với
+        trích dẫn nguyên văn, giải thích dễ hiểu và ví dụ thực tế.
+      </p>
+      <div class="modal-actions">
+        <a href="login.html" class="cta-gold"><i class="fas fa-user-plus"></i> Đăng ký miễn phí</a>
+        <a href="login.html" class="modal-login-link">Đã có tài khoản? Đăng nhập →</a>
+      </div>
+      <p class="modal-note">
+        <i class="fas fa-shield-alt"></i> Miễn phí · Bảo mật · Không spam
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating scroll top -->
+  <button class="fab-scroll" id="fabScroll" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    aria-label="Lên đầu trang">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <div class="toast-content">
+      <i class="fas toast-icon"></i>
+      <span class="toast-message"></span>
+    </div>
+  </div>
+
+  <!-- Rule Detail Modal -->
+  <div class="rule-modal-overlay" id="ruleModal">
+    <div class="rule-modal">
+      <button class="modal-close" id="ruleModalClose">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="rule-modal-header">
+        <div class="mb-2">
+          <span class="badge bg-gold text-navy" id="ruleModalCategory"
+            style="padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; background: var(--gold); color: var(--navy-deep);">DANH
+            MỤC</span>
+          <span class="badge border-gold text-gold" id="ruleModalLevel"
+            style="padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; border: 1px solid var(--gold); margin-left: 8px;">MỨC
+            ĐỘ</span>
         </div>
-        <p class="modal-note">
-          <i class="fas fa-shield-alt"></i> Miễn phí · Bảo mật · Không spam
-        </p>
+        <h3 class="rule-modal-title" id="ruleModalTitle">Tên văn bản luật</h3>
+      </div>
+      <div class="rule-modal-content" id="ruleModalContent">
+        Nội dung chi tiết sẽ hiện thị ở đây...
+      </div>
+      <div class="rule-modal-punishments mt-4"
+        style="background: rgba(199, 162, 111, 0.1); border-left: 3px solid var(--gold); padding: 16px; border-radius: 0 8px 8px 0;">
+        <h4 style="color: var(--gold); font-size: 0.9rem; margin-bottom: 8px;"><i
+            class="fas fa-exclamation-triangle"></i> Hình phạt dự kiến</h4>
+        <p id="ruleModalPunishment" style="color: var(--text-light); font-size: 0.95rem; margin: 0;">Mô tả hình phạt ở
+          đây...</p>
+      </div>
+      <div class="rule-modal-footer d-flex justify-content-between align-items-center mt-4 pt-3"
+        style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="rule-modal-date" id="ruleModalDate" style="margin: 0; font-size: 0.8rem; color: var(--text-dim);">
+          <i class="fas fa-calendar"></i> 01/01/2026
+        </div>
+        <div class="rule-modal-author" id="ruleModalAuthor" style="font-size: 0.8rem; color: var(--text-dim);">
+          <i class="fas fa-user-edit"></i> Admin
+        </div>
       </div>
     </div>
+  </div>
 
-    <!-- Floating scroll top -->
-    <button
-      class="fab-scroll"
-      id="fabScroll"
-      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-      aria-label="Lên đầu trang"
-    >
-      <i class="fas fa-arrow-up"></i>
-    </button>
+  <!-- Thêm vào head hoặc cuối body -->
+  <script src="https://cdn.jsdelivr.net/npm/@google/generative-ai@0.21.0/dist/index.min.js"></script>
 
-    <!-- Toast -->
-    <div id="toast" class="toast">
-      <div class="toast-content">
-        <i class="fas toast-icon"></i>
-        <span class="toast-message"></span>
-      </div>
-    </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut,
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      query,
+      orderBy,
+      limit,
+      where,
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    <!-- Rule Detail Modal -->
-    <div class="rule-modal-overlay" id="ruleModal">
-      <div class="rule-modal">
-        <button class="modal-close" id="ruleModalClose">
-          <i class="fas fa-times"></i>
-        </button>
-        <div class="rule-modal-header">
-          <div class="mb-2">
-            <span class="badge bg-gold text-navy" id="ruleModalCategory" style="padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; background: var(--gold); color: var(--navy-deep);">DANH MỤC</span>
-            <span class="badge border-gold text-gold" id="ruleModalLevel" style="padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; border: 1px solid var(--gold); margin-left: 8px;">MỨC ĐỘ</span>
-          </div>
-          <h3 class="rule-modal-title" id="ruleModalTitle">Tên văn bản luật</h3>
-        </div>
-        <div class="rule-modal-content" id="ruleModalContent">
-          Nội dung chi tiết sẽ hiện thị ở đây...
-        </div>
-        <div class="rule-modal-punishments mt-4" style="background: rgba(199, 162, 111, 0.1); border-left: 3px solid var(--gold); padding: 16px; border-radius: 0 8px 8px 0;">
-          <h4 style="color: var(--gold); font-size: 0.9rem; margin-bottom: 8px;"><i class="fas fa-exclamation-triangle"></i> Hình phạt dự kiến</h4>
-          <p id="ruleModalPunishment" style="color: var(--text-light); font-size: 0.95rem; margin: 0;">Mô tả hình phạt ở đây...</p>
-        </div>
-        <div class="rule-modal-footer d-flex justify-content-between align-items-center mt-4 pt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
-          <div class="rule-modal-date" id="ruleModalDate" style="margin: 0; font-size: 0.8rem; color: var(--text-dim);">
-            <i class="fas fa-calendar"></i> 01/01/2026
-          </div>
-          <div class="rule-modal-author" id="ruleModalAuthor" style="font-size: 0.8rem; color: var(--text-dim);">
-            <i class="fas fa-user-edit"></i> Admin
-          </div>
-        </div>
-      </div>
-    </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC_c1_0Te3_HHxkfyOsRG_OvgYiGs0WYC0",
+      authDomain: "jsi04-81e4a.firebaseapp.com",
+      projectId: "jsi04-81e4a",
+      storageBucket: "jsi04-81e4a.firebasestorage.app",
+      messagingSenderId: "273545480606",
+      appId: "1:273545480606:web:6c1c437b058c7c5d22ae8f",
+      measurementId: "G-0R27T986LV",
+    };
 
-    <!-- Thêm vào head hoặc cuối body -->
-    <script src="https://cdn.jsdelivr.net/npm/@google/generative-ai@0.21.0/dist/index.min.js"></script>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const ADMIN_EMAIL = "vut510624@gmail.com";
 
-    <script type="module">
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-      import {
-        getAuth,
-        onAuthStateChanged,
-        signOut,
-      } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-      import {
-        getFirestore,
-        collection,
-        getDocs,
-        query,
-        orderBy,
-        limit,
-        where,
-      } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    // ── Auth state listener ──
+    onAuthStateChanged(auth, (user) => {
+      const navOut = document.getElementById("navAuthOut");
+      const navIn = document.getElementById("navAuthIn");
+      const mmOut = document.getElementById("mmAuthOut");
+      const mmIn = document.getElementById("mmAuthIn");
+      const ctaReg = document.getElementById("ctaRegister");
+      const ctaBot = document.getElementById("ctaBottom");
+      const adminHubMenu = document.getElementById("adminHubMenu");
+      const adminHub = document.getElementById("admin-hub");
 
-      const firebaseConfig = {
-        apiKey: "AIzaSyC_c1_0Te3_HHxkfyOsRG_OvgYiGs0WYC0",
-        authDomain: "jsi04-81e4a.firebaseapp.com",
-        projectId: "jsi04-81e4a",
-        storageBucket: "jsi04-81e4a.firebasestorage.app",
-        messagingSenderId: "273545480606",
-        appId: "1:273545480606:web:6c1c437b058c7c5d22ae8f",
-        measurementId: "G-0R27T986LV",
-      };
+      if (user) {
+        // Logged in
+        navOut.style.display = "none";
+        navIn.style.display = "flex";
+        mmOut.style.display = "none";
+        mmIn.style.display = "flex";
 
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-      const ADMIN_EMAIL = "vut510624@gmail.com";
+        const name = user.displayName || user.email.split("@")[0];
+        const email = user.email;
+        const initials = name.charAt(0).toUpperCase();
 
-      // ── Auth state listener ──
-      onAuthStateChanged(auth, (user) => {
-        const navOut = document.getElementById("navAuthOut");
-        const navIn = document.getElementById("navAuthIn");
-        const mmOut = document.getElementById("mmAuthOut");
-        const mmIn = document.getElementById("mmAuthIn");
-        const ctaReg = document.getElementById("ctaRegister");
-        const ctaBot = document.getElementById("ctaBottom");
-        const adminHubMenu = document.getElementById("adminHubMenu");
-        const adminHub = document.getElementById("admin-hub");
+        document.getElementById("navAvatar").textContent = initials;
+        document.getElementById("navUsername").textContent = name;
+        document.getElementById("dhAvatar").textContent = initials;
+        document.getElementById("dhName").textContent = name;
+        document.getElementById("dhEmail").textContent = email;
 
-        if (user) {
-          // Logged in
-          navOut.style.display = "none";
-          navIn.style.display = "flex";
-          mmOut.style.display = "none";
-          mmIn.style.display = "flex";
+        const isAdmin =
+          email?.toLowerCase().trim() === ADMIN_EMAIL.toLowerCase().trim();
+        document.body.dataset.isAdmin = isAdmin ? "true" : "false";
 
-          const name = user.displayName || user.email.split("@")[0];
-          const email = user.email;
-          const initials = name.charAt(0).toUpperCase();
-
-          document.getElementById("navAvatar").textContent = initials;
-          document.getElementById("navUsername").textContent = name;
-          document.getElementById("dhAvatar").textContent = initials;
-          document.getElementById("dhName").textContent = name;
-          document.getElementById("dhEmail").textContent = email;
-
-          const isAdmin =
-            email?.toLowerCase().trim() === ADMIN_EMAIL.toLowerCase().trim();
-          document.body.dataset.isAdmin = isAdmin ? "true" : "false";
-
-          if (adminHubMenu) {
-            adminHubMenu.style.display = isAdmin ? "flex" : "none";
-          }
-
-          if (adminHub) {
-            adminHub.style.display = isAdmin ? "block" : "none";
-          }
-
-          // Replace CTA buttons
-          if (ctaReg) {
-            ctaReg.innerHTML = '<i class="fas fa-th-large"></i> Vào Dashboard';
-            ctaReg.href = "index.html";
-          }
-          if (ctaBot) {
-            ctaBot.innerHTML = '<i class="fas fa-th-large"></i> Vào Dashboard';
-            ctaBot.href = "index.html";
-          }
-
-          // Make cat-cards clickable for logged-in users
-          document.querySelectorAll(".cat-card").forEach((card) => {
-            card.classList.add("unlocked");
-            const lock = card.querySelector(".cat-lock");
-            if (lock) {
-              lock.innerHTML = '<i class="fas fa-unlock"></i> Xem nội dung';
-            }
-          });
-        } else {
-          // Logged out
-          navOut.style.display = "flex";
-          navIn.style.display = "none";
-          mmOut.style.display = "flex";
-          mmIn.style.display = "none";
-          document.body.dataset.isAdmin = "false";
-
-          if (adminHubMenu) {
-            adminHubMenu.style.display = "none";
-          }
-
-          if (adminHub) {
-            adminHub.style.display = "none";
-          }
+        if (adminHubMenu) {
+          adminHubMenu.style.display = isAdmin ? "flex" : "none";
         }
-      });
 
-      // ── Sign out ──
-      function doSignOut() {
-        signOut(auth)
-          .then(() => {
-            showToast("Đã đăng xuất thành công", "success");
-            localStorage.removeItem("userLoggedIn");
-            localStorage.removeItem("userName");
-            localStorage.removeItem("userEmail");
-          })
-          .catch(() => showToast("Lỗi đăng xuất", "error"));
+        if (adminHub) {
+          adminHub.style.display = isAdmin ? "block" : "none";
+        }
+
+        // Replace CTA buttons
+        if (ctaReg) {
+          ctaReg.innerHTML = '<i class="fas fa-th-large"></i> Vào Dashboard';
+          ctaReg.href = "index.html";
+        }
+        if (ctaBot) {
+          ctaBot.innerHTML = '<i class="fas fa-th-large"></i> Vào Dashboard';
+          ctaBot.href = "index.html";
+        }
+
+        // Make cat-cards clickable for logged-in users
+        document.querySelectorAll(".cat-card").forEach((card) => {
+          card.classList.add("unlocked");
+          const lock = card.querySelector(".cat-lock");
+          if (lock) {
+            lock.innerHTML = '<i class="fas fa-unlock"></i> Xem nội dung';
+          }
+        });
+      } else {
+        // Logged out
+        navOut.style.display = "flex";
+        navIn.style.display = "none";
+        mmOut.style.display = "flex";
+        mmIn.style.display = "none";
+        document.body.dataset.isAdmin = "false";
+
+        if (adminHubMenu) {
+          adminHubMenu.style.display = "none";
+        }
+
+        if (adminHub) {
+          adminHub.style.display = "none";
+        }
       }
+    });
 
-      document
-        .getElementById("logoutBtn")
-        ?.addEventListener("click", doSignOut);
-      document
-        .getElementById("mmLogoutBtn")
-        ?.addEventListener("click", doSignOut);
+    // ── Sign out ──
+    function doSignOut() {
+      signOut(auth)
+        .then(() => {
+          showToast("Đã đăng xuất thành công", "success");
+          localStorage.removeItem("userLoggedIn");
+          localStorage.removeItem("userName");
+          localStorage.removeItem("userEmail");
+        })
+        .catch(() => showToast("Lỗi đăng xuất", "error"));
+    }
 
-      // ── Fetch Latest Laws ──
-      async function fetchLatestLaws() {
-        const updatesGrid = document.getElementById("updatesGrid");
-        if (!updatesGrid) return;
+    document
+      .getElementById("logoutBtn")
+      ?.addEventListener("click", doSignOut);
+    document
+      .getElementById("mmLogoutBtn")
+      ?.addEventListener("click", doSignOut);
 
-        const level = document.getElementById("updateLevelFilter")?.value || "";
-        
-        updatesGrid.innerHTML = `
+    // ── Fetch Latest Laws ──
+    async function fetchLatestLaws() {
+      const updatesGrid = document.getElementById("updatesGrid");
+      if (!updatesGrid) return;
+
+      const level = document.getElementById("updateLevelFilter")?.value || "";
+
+      updatesGrid.innerHTML = `
           <div style="grid-column: 1/-1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text-dim);">
             <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 20px; color: var(--gold);"></i>
             <p>Đang tải dữ liệu...</p>
           </div>
         `;
 
-        try {
-          // Fetch more records to allow meaningful frontend filtering for "Mức độ"
-          const constraints = [orderBy("createdAt", "desc"), limit(40)];
+      try {
+        // Fetch more records to allow meaningful frontend filtering for "Mức độ"
+        const constraints = [orderBy("createdAt", "desc"), limit(40)];
 
-          const q = query(collection(db, "rules"), ...constraints);
-          const querySnapshot = await getDocs(q);
+        const q = query(collection(db, "rules"), ...constraints);
+        const querySnapshot = await getDocs(q);
 
-          if (querySnapshot.empty) {
-            updatesGrid.innerHTML = `
+        if (querySnapshot.empty) {
+          updatesGrid.innerHTML = `
               <div style="grid-column: 1/-1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text-dim); background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px dashed rgba(199, 162, 111, 0.2);">
                 <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 20px; opacity: 0.5;"></i>
                 <p>Không có văn bản nào trong mục này.</p>
               </div>
             `;
-            return;
-          }
+          return;
+        }
 
-          updatesGrid.innerHTML = "";
-          let displayedCount = 0;
+        updatesGrid.innerHTML = "";
+        let displayedCount = 0;
 
-          querySnapshot.forEach((doc) => {
-            if (displayedCount >= 4) return;
-            
-            const data = doc.data();
-            
-            // Frontend filter for "Mức độ"
-            if (level && data.level !== level) return;
+        querySnapshot.forEach((doc) => {
+          if (displayedCount >= 4) return;
 
-            const date = data.createdAt?.toDate ? data.createdAt.toDate() : new Date();
-            const dateStr = date.toLocaleDateString("vi-VN");
+          const data = doc.data();
 
-            const card = document.createElement("div");
-            card.className = "update-card new scroll-fade";
+          // Frontend filter for "Mức độ"
+          if (level && data.level !== level) return;
 
-            let catIcon = "fa-gavel";
-            if (data.category === "Đất đai") catIcon = "fa-home";
-            else if (data.category === "Giao thông") catIcon = "fa-car";
-            else if (data.category === "Dân sự") catIcon = "fa-file-contract";
-            else if (data.category === "Lao động") catIcon = "fa-hard-hat";
-            else if (data.category === "Y tế") catIcon = "fa-heartbeat";
+          const date = data.createdAt?.toDate ? data.createdAt.toDate() : new Date();
+          const dateStr = date.toLocaleDateString("vi-VN");
 
-            card.innerHTML = `
+          const card = document.createElement("div");
+          card.className = "update-card new scroll-fade";
+
+          let catIcon = "fa-gavel";
+          if (data.category === "Đất đai") catIcon = "fa-home";
+          else if (data.category === "Giao thông") catIcon = "fa-car";
+          else if (data.category === "Dân sự") catIcon = "fa-file-contract";
+          else if (data.category === "Lao động") catIcon = "fa-hard-hat";
+          else if (data.category === "Y tế") catIcon = "fa-heartbeat";
+
+          card.innerHTML = `
               <div class="update-badge new">Mới</div>
               <div class="update-body">
                 <span class="update-cat"><i class="fas ${catIcon}"></i> ${data.category || "Văn bản luật"}</span>
@@ -1578,184 +1368,184 @@
                 <a href="#" class="update-link" id="view-${doc.id}">Xem chi tiết <i class="fas fa-arrow-right"></i></a>
               </div>
             `;
-            updatesGrid.appendChild(card);
+          updatesGrid.appendChild(card);
 
-            card.querySelector(".update-link").addEventListener("click", (e) => {
-              e.preventDefault();
-              openRulePopup(data.title, data.content, dateStr, data.punishment, data.category, data.level, data.author);
-            });
-            
-            displayedCount++;
+          card.querySelector(".update-link").addEventListener("click", (e) => {
+            e.preventDefault();
+            openRulePopup(data.title, data.content, dateStr, data.punishment, data.category, data.level, data.author);
           });
 
-          if (displayedCount === 0) {
-            updatesGrid.innerHTML = `
+          displayedCount++;
+        });
+
+        if (displayedCount === 0) {
+          updatesGrid.innerHTML = `
               <div style="grid-column: 1/-1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text-dim); background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px dashed rgba(199, 162, 111, 0.2);">
                 <i class="fas fa-filter" style="font-size: 2rem; margin-bottom: 20px; opacity: 0.5;"></i>
                 <p>Không tìm thấy văn bản nào với mức độ "${level}".</p>
               </div>
             `;
-          }
-
-          const obs = new IntersectionObserver(
-            (entries) =>
-              entries.forEach((e) => {
-                if (e.isIntersecting) e.target.classList.add("in-view");
-              }),
-            { threshold: 0.08 }
-          );
-          updatesGrid.querySelectorAll(".update-card").forEach((el) => obs.observe(el));
-        } catch (error) {
-          console.error("Error fetching laws:", error);
-          updatesGrid.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; color: #ff5555; text-align: center;">Có lỗi xảy ra khi tải dữ liệu.</div>`;
         }
-      }
 
+        const obs = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (e.isIntersecting) e.target.classList.add("in-view");
+            }),
+          { threshold: 0.08 }
+        );
+        updatesGrid.querySelectorAll(".update-card").forEach((el) => obs.observe(el));
+      } catch (error) {
+        console.error("Error fetching laws:", error);
+        updatesGrid.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; color: #ff5555; text-align: center;">Có lỗi xảy ra khi tải dữ liệu.</div>`;
+      }
+    }
+
+    fetchLatestLaws();
+
+    function updateRecentFilters() {
       fetchLatestLaws();
+    }
 
-      function updateRecentFilters() {
-        fetchLatestLaws();
+    document.getElementById("updateLevelFilter")?.addEventListener("change", updateRecentFilters);
+
+    // ── Rule Modal Logic ──
+    window.openRulePopup = function (title, content, dateStr, punishment, category, level, author) {
+      document.getElementById("ruleModalTitle").innerText = title;
+      document.getElementById("ruleModalContent").innerText = content;
+      document.getElementById("ruleModalDate").innerHTML = `<i class="fas fa-calendar"></i> ${dateStr}`;
+      document.getElementById("ruleModalPunishment").innerText = punishment || "Không có hình phạt cụ thể.";
+      document.getElementById("ruleModalCategory").innerText = (category || "Chung").toUpperCase();
+      document.getElementById("ruleModalLevel").innerText = (level || "Bình thường").toUpperCase();
+      document.getElementById("ruleModalAuthor").innerHTML = `<i class="fas fa-user-edit"></i> ${author || "Admin"}`;
+      document.getElementById("ruleModal").style.display = "flex";
+    };
+
+    // ── Close Rule Modal ──
+    const ruleModal = document.getElementById("ruleModal");
+    const ruleModalClose = document.getElementById("ruleModalClose");
+    ruleModalClose?.addEventListener("click", () => {
+      ruleModal.style.display = "none";
+    });
+    ruleModal?.addEventListener("click", (e) => {
+      if (e.target === ruleModal) ruleModal.style.display = "none";
+    });
+
+    // ── Toast ──
+    window.showToast = function (message, type = "success") {
+      const toast = document.getElementById("toast");
+      toast.className = `toast show ${type}`;
+      toast.querySelector(".toast-icon").className =
+        `fas ${type === "success" ? "fa-check-circle" : "fa-exclamation-circle"} toast-icon`;
+      toast.querySelector(".toast-message").textContent = message;
+      setTimeout(() => toast.classList.remove("show"), 4000);
+    };
+
+    // ── Navbar scroll ──
+    window.addEventListener("scroll", () => {
+      document
+        .getElementById("navbar")
+        .classList.toggle("scrolled", window.scrollY > 60);
+      document
+        .getElementById("fabScroll")
+        .classList.toggle("show", window.scrollY > 400);
+    });
+
+    // ── Burger ──
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const overlay = document.getElementById("mobileOverlay");
+    function openMenu() {
+      burger.classList.add("open");
+      mobileMenu.classList.add("open");
+      overlay.classList.add("show");
+    }
+    function closeMenu() {
+      burger.classList.remove("open");
+      mobileMenu.classList.remove("open");
+      overlay.classList.remove("show");
+    }
+    burger.addEventListener("click", () =>
+      mobileMenu.classList.contains("open") ? closeMenu() : openMenu(),
+    );
+    overlay.addEventListener("click", closeMenu);
+    document.getElementById("mmClose")?.addEventListener("click", closeMenu);
+    mobileMenu
+      .querySelectorAll(".mm-link")
+      .forEach((a) => a.addEventListener("click", closeMenu));
+
+    // ── User dropdown ──
+    const userMenuTrigger = document.getElementById("userMenuTrigger");
+    const userDropdown = document.getElementById("userDropdown");
+    userMenuTrigger?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      userDropdown.classList.toggle("open");
+    });
+    document.addEventListener("click", () =>
+      userDropdown?.classList.remove("open"),
+    );
+
+    // ── Search & Filters ──
+    const searchInput = document.getElementById("heroSearchInput");
+    const searchDropdown = document.getElementById("searchDropdown");
+    const searchSuggest = document.getElementById("searchSuggest");
+    const searchCategory = document.getElementById("searchCategory");
+    const searchLevel = document.getElementById("searchLevel");
+
+    searchInput.addEventListener("focus", () => {
+      if (!searchInput.value.trim()) {
+        searchSuggest.style.display = "block";
+        searchDropdown.style.display = "none";
       }
-
-      document.getElementById("updateLevelFilter")?.addEventListener("change", updateRecentFilters);
-
-      // ── Rule Modal Logic ──
-      window.openRulePopup = function(title, content, dateStr, punishment, category, level, author) {
-        document.getElementById("ruleModalTitle").innerText = title;
-        document.getElementById("ruleModalContent").innerText = content;
-        document.getElementById("ruleModalDate").innerHTML = `<i class="fas fa-calendar"></i> ${dateStr}`;
-        document.getElementById("ruleModalPunishment").innerText = punishment || "Không có hình phạt cụ thể.";
-        document.getElementById("ruleModalCategory").innerText = (category || "Chung").toUpperCase();
-        document.getElementById("ruleModalLevel").innerText = (level || "Bình thường").toUpperCase();
-        document.getElementById("ruleModalAuthor").innerHTML = `<i class="fas fa-user-edit"></i> ${author || "Admin"}`;
-        document.getElementById("ruleModal").style.display = "flex";
-      };
-
-      // ── Close Rule Modal ──
-      const ruleModal = document.getElementById("ruleModal");
-      const ruleModalClose = document.getElementById("ruleModalClose");
-      ruleModalClose?.addEventListener("click", () => {
-        ruleModal.style.display = "none";
-      });
-      ruleModal?.addEventListener("click", (e) => {
-        if (e.target === ruleModal) ruleModal.style.display = "none";
-      });
-
-      // ── Toast ──
-      window.showToast = function (message, type = "success") {
-        const toast = document.getElementById("toast");
-        toast.className = `toast show ${type}`;
-        toast.querySelector(".toast-icon").className =
-          `fas ${type === "success" ? "fa-check-circle" : "fa-exclamation-circle"} toast-icon`;
-        toast.querySelector(".toast-message").textContent = message;
-        setTimeout(() => toast.classList.remove("show"), 4000);
-      };
-
-      // ── Navbar scroll ──
-      window.addEventListener("scroll", () => {
-        document
-          .getElementById("navbar")
-          .classList.toggle("scrolled", window.scrollY > 60);
-        document
-          .getElementById("fabScroll")
-          .classList.toggle("show", window.scrollY > 400);
-      });
-
-      // ── Burger ──
-      const burger = document.getElementById("burger");
-      const mobileMenu = document.getElementById("mobileMenu");
-      const overlay = document.getElementById("mobileOverlay");
-      function openMenu() {
-        burger.classList.add("open");
-        mobileMenu.classList.add("open");
-        overlay.classList.add("show");
-      }
-      function closeMenu() {
-        burger.classList.remove("open");
-        mobileMenu.classList.remove("open");
-        overlay.classList.remove("show");
-      }
-      burger.addEventListener("click", () =>
-        mobileMenu.classList.contains("open") ? closeMenu() : openMenu(),
-      );
-      overlay.addEventListener("click", closeMenu);
-      document.getElementById("mmClose")?.addEventListener("click", closeMenu);
-      mobileMenu
-        .querySelectorAll(".mm-link")
-        .forEach((a) => a.addEventListener("click", closeMenu));
-
-      // ── User dropdown ──
-      const userMenuTrigger = document.getElementById("userMenuTrigger");
-      const userDropdown = document.getElementById("userDropdown");
-      userMenuTrigger?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        userDropdown.classList.toggle("open");
-      });
-      document.addEventListener("click", () =>
-        userDropdown?.classList.remove("open"),
-      );
-
-      // ── Search & Filters ──
-      const searchInput = document.getElementById("heroSearchInput");
-      const searchDropdown = document.getElementById("searchDropdown");
-      const searchSuggest = document.getElementById("searchSuggest");
-      const searchCategory = document.getElementById("searchCategory");
-      const searchLevel = document.getElementById("searchLevel");
-
-      searchInput.addEventListener("focus", () => {
-        if (!searchInput.value.trim()) {
-          searchSuggest.style.display = "block";
-          searchDropdown.style.display = "none";
-        }
-      });
-      searchInput.addEventListener("blur", () =>
-        setTimeout(() => {
-          searchSuggest.style.display = "none";
-          searchDropdown.style.display = "none";
-        }, 200),
-      );
-
-      async function performSearch() {
-        const q = searchInput.value.trim().toLowerCase();
-        const lvl = searchLevel ? searchLevel.value : "";
-
+    });
+    searchInput.addEventListener("blur", () =>
+      setTimeout(() => {
         searchSuggest.style.display = "none";
-        
-        if (!q && !lvl) {
-          searchDropdown.style.display = "none";
-          return;
-        }
+        searchDropdown.style.display = "none";
+      }, 200),
+    );
 
-        searchDropdown.innerHTML = `<div class="sd-loading"><i class="fas fa-spinner fa-spin"></i> Đang tìm kiếm...</div>`;
-        searchDropdown.style.display = "block";
+    async function performSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      const lvl = searchLevel ? searchLevel.value : "";
 
-        try {
-          const rulesRef = collection(db, "rules");
-          const querySnapshot = await getDocs(rulesRef);
-          
-          let hits = [];
-          querySnapshot.forEach((doc) => {
-            const data = doc.data();
-            const matchesQuery = !q || 
-              (data.title && data.title.toLowerCase().includes(q)) || 
-              (data.content && data.content.toLowerCase().includes(q));
-            const matchesLvl = !lvl || data.level === lvl;
-            const isActive = data.active !== false;
+      searchSuggest.style.display = "none";
 
-            if (matchesQuery && matchesLvl && isActive) {
-              hits.push({ id: doc.id, ...data });
-            }
-          });
+      if (!q && !lvl) {
+        searchDropdown.style.display = "none";
+        return;
+      }
 
-          if (!hits.length) {
-            searchDropdown.innerHTML = `<div class="sd-empty"><i class="fas fa-search"></i> Không tìm thấy kết quả phù hợp.</div>`;
-          } else {
-            searchDropdown.innerHTML = hits
-              .slice(0, 8)
-              .map((m) => {
-                const date = m.createdAt?.toDate ? m.createdAt.toDate() : new Date();
-                const dateStr = date.toLocaleDateString("vi-VN");
-                return `
+      searchDropdown.innerHTML = `<div class="sd-loading"><i class="fas fa-spinner fa-spin"></i> Đang tìm kiếm...</div>`;
+      searchDropdown.style.display = "block";
+
+      try {
+        const rulesRef = collection(db, "rules");
+        const querySnapshot = await getDocs(rulesRef);
+
+        let hits = [];
+        querySnapshot.forEach((doc) => {
+          const data = doc.data();
+          const matchesQuery = !q ||
+            (data.title && data.title.toLowerCase().includes(q)) ||
+            (data.content && data.content.toLowerCase().includes(q));
+          const matchesLvl = !lvl || data.level === lvl;
+          const isActive = data.active !== false;
+
+          if (matchesQuery && matchesLvl && isActive) {
+            hits.push({ id: doc.id, ...data });
+          }
+        });
+
+        if (!hits.length) {
+          searchDropdown.innerHTML = `<div class="sd-empty"><i class="fas fa-search"></i> Không tìm thấy kết quả phù hợp.</div>`;
+        } else {
+          searchDropdown.innerHTML = hits
+            .slice(0, 8)
+            .map((m) => {
+              const date = m.createdAt?.toDate ? m.createdAt.toDate() : new Date();
+              const dateStr = date.toLocaleDateString("vi-VN");
+              return `
                 <div class="sd-item" onclick="openRulePopup(\`${m.title || ""}\`, \`${m.content || ""}\`, '${dateStr}', \`${m.punishment || ""}\`, \`${m.category || ""}\`, '${m.level || ""}', \`${m.author || ""}\`)">
                   <div class="sd-left">
                     <span class="sd-type">${m.category || "Văn bản"}</span>
@@ -1764,108 +1554,120 @@
                   </div>
                   <span class="sd-field"><i class="fas fa-calendar-alt"></i> ${dateStr}</span>
                 </div>`;
-              })
-              .join("");
-          }
-        } catch (err) {
-          console.error("Search error:", err);
-          searchDropdown.innerHTML = `<div class="sd-empty text-danger">Có lỗi xảy ra khi tìm kiếm.</div>`;
+            })
+            .join("");
         }
+      } catch (err) {
+        console.error("Search error:", err);
+        searchDropdown.innerHTML = `<div class="sd-empty text-danger">Có lỗi xảy ra khi tìm kiếm.</div>`;
       }
+    }
 
-      searchInput.addEventListener("input", performSearch);
-      searchLevel?.addEventListener("change", performSearch);
+    searchInput.addEventListener("input", performSearch);
+    searchLevel?.addEventListener("change", performSearch);
 
 
-      // Chips
-      document.querySelectorAll(".chip").forEach((c) =>
-        c.addEventListener("click", () => {
-          searchInput.value = c.dataset.q;
-          searchInput.dispatchEvent(new Event("input"));
-          searchSuggest.style.display = "none";
-        }),
-      );
+    // Chips
+    document.querySelectorAll(".chip").forEach((c) =>
+      c.addEventListener("click", () => {
+        searchInput.value = c.dataset.q;
+        searchInput.dispatchEvent(new Event("input"));
+        searchSuggest.style.display = "none";
+      }),
+    );
 
-      // Search btn
-      document.getElementById("heroSearchBtn").addEventListener("click", () => {
-        const q = searchInput.value.trim();
-        if (!q) {
-          searchInput.focus();
-          return;
-        }
-        window.location.href = "login.html";
-      });
-      searchInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") document.getElementById("heroSearchBtn").click();
-      });
+    // Search btn
+    document.getElementById("heroSearchBtn").addEventListener("click", () => {
+      const q = searchInput.value.trim();
+      if (!q) {
+        searchInput.focus();
+        return;
+      }
+      window.location.href = "login.html";
+    });
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("heroSearchBtn").click();
+    });
 
-      // ── Category cards ──
-      document.querySelectorAll(".cat-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          if (card.classList.contains("unlocked")) {
-            const isAdmin = document.body.dataset.isAdmin === "true";
+    // ── Category cards ──
+    document.querySelectorAll(".cat-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        e.preventDefault(); // Prevent <a> tag default navigation
 
-            if (isAdmin) {
-              window.location.href = `laws.html?category=${encodeURIComponent(card.dataset.id)}`;
-              return;
+        if (card.classList.contains("unlocked")) {
+          const isAdmin = document.body.dataset.isAdmin === "true";
+
+          let targetCategory = card.dataset.id;
+          const link = card.querySelector("a");
+          if (link && link.search) {
+            const params = new URLSearchParams(link.search);
+            if (params.has("category")) {
+              targetCategory = params.get("category");
             }
-
-            window.location.href = `category.html?id=${card.dataset.id}`;
-          } else {
-            document.getElementById("authModal").style.display = "flex";
           }
-        });
-      });
 
-      document.getElementById("modalClose")?.addEventListener("click", () => {
+          if (isAdmin) {
+            window.location.href = `laws.html?category=${encodeURIComponent(targetCategory)}`;
+            return;
+          }
+
+          window.location.href = `category_laws.html?category=${encodeURIComponent(targetCategory)}`;
+        } else {
+          document.getElementById("authModal").style.display = "flex";
+        }
+      });
+    });
+
+    document.getElementById("modalClose")?.addEventListener("click", () => {
+      document.getElementById("authModal").style.display = "none";
+    });
+    document.getElementById("authModal")?.addEventListener("click", (e) => {
+      if (e.target === document.getElementById("authModal"))
         document.getElementById("authModal").style.display = "none";
-      });
-      document.getElementById("authModal")?.addEventListener("click", (e) => {
-        if (e.target === document.getElementById("authModal"))
-          document.getElementById("authModal").style.display = "none";
+    });
+
+    // ── Contact form ──
+    window.submitContact = function (e) {
+      e.preventDefault();
+      const btn = e.target.querySelector(".cf-submit");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+      setTimeout(() => {
+        document.getElementById("cfSuccess").style.display = "flex";
+        btn.style.display = "none";
+        e.target.reset();
+      }, 1200);
+    };
+
+    // ── Scroll animation ──
+    const obs = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("in-view");
+        }),
+      { threshold: 0.08 },
+    );
+    document
+      .querySelectorAll(
+        ".admin-card,.cat-card,.how-card,.update-card,.about-feat,.asb-item",
+      )
+      .forEach((el) => {
+        el.classList.add("scroll-fade");
+        obs.observe(el);
       });
 
-      // ── Contact form ──
-      window.submitContact = function (e) {
-        e.preventDefault();
-        const btn = e.target.querySelector(".cf-submit");
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
-        setTimeout(() => {
-          document.getElementById("cfSuccess").style.display = "flex";
-          btn.style.display = "none";
-          e.target.reset();
-        }, 1200);
-      };
-
-      // ── Scroll animation ──
-      const obs = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (e.isIntersecting) e.target.classList.add("in-view");
-          }),
-        { threshold: 0.08 },
-      );
-      document
-        .querySelectorAll(
-          ".admin-card,.cat-card,.how-card,.update-card,.about-feat,.asb-item",
-        )
-        .forEach((el) => {
-          el.classList.add("scroll-fade");
-          obs.observe(el);
-        });
-
-      // Smooth scroll for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", (e) => {
-          const id = a.getAttribute("href").slice(1);
-          const el = document.getElementById(id);
-          if (el) {
-            e.preventDefault();
-            el.scrollIntoView({ behavior: "smooth" });
-          }
-        });
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth" });
+        }
       });
-    </script>
-  </body>
+    });
+  </script>
+</body>
+
 </html>

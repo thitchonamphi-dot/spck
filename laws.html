@@ -19,11 +19,18 @@
     />
 
     <style>
+      :root {
+        --navy: #22324d;
+        --navy-deep: #162338;
+        --gold: #c7a26f;
+        --gold-2: #d6b486;
+      }
+
       body {
-        background: linear-gradient(135deg, #0f172a, #1e293b);
+        background: linear-gradient(135deg, #233450 0%, #2f4768 42%, #22324b 72%, #1b293f 100%);
         min-height: 100vh;
         color: white;
-        font-family: Arial;
+        font-family: 'Inter', Arial, sans-serif;
       }
 
       .main-card {
@@ -53,15 +60,21 @@
         background: rgba(255, 255, 255, 0.12);
         color: white;
         box-shadow: none;
-        border: 1px solid #3b82f6;
+        border: 1px solid var(--gold);
       }
 
       .form-control::placeholder {
         color: #cbd5e1;
       }
 
+      select.form-control option {
+        background-color: var(--navy-deep);
+        color: white;
+      }
+
       .btn-add {
-        background: linear-gradient(90deg, #2563eb, #3b82f6);
+        background: linear-gradient(90deg, var(--gold), var(--gold-2));
+        color: var(--navy-deep) !important;
         border: none;
         padding: 14px;
         border-radius: 14px;
@@ -85,7 +98,7 @@
 
       .rule-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 8px 30px rgba(59, 130, 246, 0.25);
+        box-shadow: 0 8px 30px rgba(199, 162, 111, 0.25);
       }
 
       .rule-card::before {
@@ -95,7 +108,7 @@
         left: 0;
         width: 5px;
         height: 100%;
-        background: #3b82f6;
+        background: var(--gold);
       }
 
       .rule-title {
@@ -162,6 +175,14 @@
         padding: 40px;
         font-size: 18px;
       }
+
+      /* Override Bootstrap colors to match theme */
+      .text-primary { color: var(--gold) !important; }
+      .bg-primary { background-color: var(--gold) !important; color: var(--navy-deep) !important; }
+      .bg-info { background-color: rgba(255,255,255,0.1) !important; color: white !important; }
+      .btn-warning { background-color: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+      .btn-warning:hover { background-color: var(--gold-2); border-color: var(--gold-2); color: var(--navy-deep); }
+      .text-warning { color: var(--gold-2) !important; }
     </style>
   </head>
 
@@ -206,12 +227,22 @@
           </div>
 
           <div class="col-md-6">
-            <input
-              type="text"
-              id="category"
-              class="form-control"
-              placeholder="Danh mục (VD: Chat, Hệ thống)..."
-            />
+            <select id="category" class="form-control">
+              <option value="" disabled selected>-- Chọn danh mục --</option>
+              <option value="Hiến Pháp & Văn Bản QPPL">Hiến Pháp & Văn Bản QPPL</option>
+              <option value="Tổ Chức Bộ Máy Nhà Nước">Tổ Chức Bộ Máy Nhà Nước</option>
+              <option value="Hình Sự & Tố Tụng Hình Sự">Hình Sự & Tố Tụng Hình Sự</option>
+              <option value="Dân Sự & Tố Tụng Dân Sự">Dân Sự & Tố Tụng Dân Sự</option>
+              <option value="Đất Đai & Bất Động Sản">Đất Đai & Bất Động Sản</option>
+              <option value="Kinh Tế & Thương Mại">Kinh Tế & Thương Mại</option>
+              <option value="Tài Chính & Ngân Hàng">Tài Chính & Ngân Hàng</option>
+              <option value="Lao Động & Xã Hội">Lao Động & Xã Hội</option>
+              <option value="Môi Trường & Tài Nguyên">Môi Trường & Tài Nguyên</option>
+              <option value="Giao Thông & Hạ Tầng">Giao Thông & Hạ Tầng</option>
+              <option value="Giáo Dục & KHCN">Giáo Dục & Khoa Học Công Nghệ</option>
+              <option value="Y Tế & Dược Phẩm">Y Tế & Dược Phẩm</option>
+              <option value="Văn Hóa & Truyền Thông">Văn Hóa & Truyền Thông</option>
+            </select>
           </div>
 
           <div class="col-md-4">
@@ -276,6 +307,7 @@
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
+      import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
       import {
         getFirestore,
         collection,
@@ -298,6 +330,19 @@
       };
 
       const app = initializeApp(firebaseConfig);
+      
+      // -- Auth Guard --
+      const auth = getAuth(app);
+      onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          window.location.href = "login.html";
+        } else if (user.email !== "vut510624@gmail.com") {
+          window.location.href = "index.html";
+        } else {
+          // Allowed
+          document.body.style.display = "block"; // Or keep normal flow
+        }
+      });
 
       const db = getFirestore(app);
 
@@ -380,20 +425,41 @@
 
           const querySnapshot = await getDocs(q);
 
+          const urlParams = new URLSearchParams(window.location.search);
+          const filterCategory = urlParams.get('category');
+
+          if (filterCategory) {
+            document.querySelector(".title").innerHTML = `<i class="bi bi-shield-check"></i> Quản Lý Luật: ${filterCategory}`;
+            // Pre-select the category in the form if it matches
+            const categorySelect = document.getElementById("category");
+            if (categorySelect) {
+               for(let i=0; i<categorySelect.options.length; i++){
+                  if(categorySelect.options[i].value === filterCategory) {
+                     categorySelect.selectedIndex = i;
+                     break;
+                  }
+               }
+            }
+          }
+
           if (querySnapshot.empty) {
             rulesList.innerHTML = `
             <div class="empty">
               Chưa có luật nào
             </div>
           `;
-
             return;
           }
 
           rulesList.innerHTML = "";
+          let matchCount = 0;
 
           querySnapshot.forEach((item) => {
             const data = item.data();
+
+            // Lọc theo danh mục nếu có trên URL
+            if (filterCategory && data.category !== filterCategory) return;
+            matchCount++;
 
             const id = item.id;
 
@@ -457,6 +523,14 @@
 
           `;
           });
+
+          if (matchCount === 0) {
+            rulesList.innerHTML = `
+            <div class="empty">
+              Chưa có luật nào trong danh mục này.
+            </div>
+            `;
+          }
         } catch (error) {
           console.error(error);
 
